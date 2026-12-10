@@ -2,36 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b2c59">
-<title>DJ ESPORTS | Official Slot Registration Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>DJ ESPORTS • Official App</title>
 <link rel="icon" type="image/jpeg" href="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9">
+<link rel="apple-touch-icon" href="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #0b2c59;
-  --navy-dark: #071e3d;
-  --navy-light: #e8eff8;
-  --saffron: #ff6b00;
-  --green: #137333;
-  --green-bg: #e6f4ea;
-  --amber: #b45309;
-  --amber-bg: #fef3c7;
-  --red: #b91c1c;
-  --red-bg: #fee2e2;
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --text: #1e293b;
-  --muted: #475569;
-  --border: #cbd5e1;
-  --border-light: #e2e8f0;
-  --warning-bg: #fffbeb;
-  --warning-border: #f59e0b;
-  --warning-text: #92400e;
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --outer-bg: #030508;
+  --app-bg: #070a12;
+  --app-surface: #111726;
+  --app-surface-2: #172033;
+  --app-surface-3: #1e293b;
+  --topbar-bg: rgba(9, 13, 22, 0.92);
+  --bottomnav-bg: rgba(11, 16, 28, 0.95);
+  --app-border: rgba(255, 255, 255, 0.09);
+  --app-border-strong: rgba(255, 255, 255, 0.17);
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.35);
+  --accent: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.32);
+  --purple: #a855f7;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --text-dim: #64748b;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-app: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* CYBER NEON THEME */
+html[data-theme="cyber"] {
+  --outer-bg: #04010a;
+  --app-bg: #090314;
+  --app-surface: #130924;
+  --app-surface-2: #1b0e33;
+  --app-surface-3: #261447;
+  --topbar-bg: rgba(12, 5, 26, 0.92);
+  --bottomnav-bg: rgba(15, 7, 32, 0.95);
+  --app-border: rgba(168, 85, 247, 0.18);
+  --app-border-strong: rgba(168, 85, 247, 0.32);
+  --primary: #9333ea;
+  --primary-glow: rgba(147, 51, 234, 0.42);
+  --accent: #ec4899;
+  --accent-glow: rgba(236, 72, 153, 0.36);
+}
+
+/* CLEAN DAYLIGHT THEME */
+html[data-theme="light"] {
+  --outer-bg: #e2e8f0;
+  --app-bg: #f1f5f9;
+  --app-surface: #ffffff;
+  --app-surface-2: #f8fafc;
+  --app-surface-3: #e2e8f0;
+  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --bottomnav-bg: rgba(255, 255, 255, 0.96);
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-border-strong: rgba(15, 23, 42, 0.15);
+  --primary: #2563eb;
+  --primary-glow: rgba(37, 99, 235, 0.25);
+  --accent: #ea580c;
+  --accent-glow: rgba(234, 88, 12, 0.25);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-dim: #64748b;
 }
 
 * {
@@ -42,28 +89,66 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+html, body {
+  background-color: var(--outer-bg);
+  color: var(--text-main);
+  min-height: 100dvh;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body.modal-open {
   overflow: hidden;
 }
 
+/* REDUCED MOTION SUPPORT */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* COMPACT MODE SUPPORT */
+html[data-compact="true"] .app-card {
+  padding: 13px 12px;
+  border-radius: 16px;
+}
+html[data-compact="true"] .field {
+  margin-bottom: 9px;
+}
+html[data-compact="true"] input[type="text"],
+html[data-compact="true"] input[type="tel"],
+html[data-compact="true"] select {
+  height: 39px;
+}
+
+/* APP SHELL FRAME */
+.app-shell {
+  max-width: 480px;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--app-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+  border-left: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-border);
+  transition: background 0.25s ease;
+}
+
 /* ANIMATIONS */
-@keyframes fadeSlideUp {
+@keyframes appFadeUp {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes modalPop {
-  from { opacity: 0; transform: scale(0.95) translateY(6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes spin {
@@ -72,7 +157,7 @@ body.modal-open {
 
 @keyframes pulseLive {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 0.35; transform: scale(0.8); }
 }
 
 @keyframes shakeError {
@@ -84,726 +169,299 @@ body.modal-open {
 .shake { animation: shakeError 0.35s ease-in-out; }
 .spin-icon { animation: spin 0.8s linear infinite; }
 
-/* TOP GOVERNMENT STRIP */
-.tricolor-bar {
-  height: 4px;
-  background: linear-gradient(90deg, #ff6b00 0%, #ff6b00 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
-}
-
-.gov-utility-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border-light);
-  padding: 6px 14px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.gov-utility-inner {
-  max-width: 560px;
-  margin: 0 auto;
+/* TOAST NOTIFICATION BANNER */
+.app-toast {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  left: 50%;
+  transform: translate(-50%, -140%);
+  z-index: 250;
+  max-width: 430px;
+  width: calc(100% - 28px);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 9px;
+  transition: transform 0.28s var(--ease-app), opacity 0.24s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.app-toast.success { border-color: rgba(16, 185, 129, 0.65); }
+.app-toast.warn { border-color: rgba(245, 158, 11, 0.65); }
+.app-toast.error { border-color: rgba(239, 68, 68, 0.65); }
+
+/* TOP APP BAR */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  padding: calc(10px + var(--safe-top)) 14px 10px;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.gov-utility-inner span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-}
-
-.utility-actions {
+.app-brand {
   display: flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
 }
 
-.util-btn {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  color: var(--navy);
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 3px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.util-btn:hover {
-  background: var(--navy-light);
-  border-color: #93c5fd;
-}
-
-.util-btn.active-tab {
-  background: var(--navy);
-  color: #ffffff;
-  border-color: var(--navy);
-}
-
-/* OFFICIAL HEADER */
-.gov-header {
-  background: var(--navy);
-  color: #ffffff;
-  padding: 14px;
-  border-bottom: 3px solid var(--saffron);
-  box-shadow: 0 2px 10px rgba(11, 44, 89, 0.16);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-
-.gov-header-inner {
-  max-width: 560px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.emblem-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #060913;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border: 2px solid #a855f7;
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+.app-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #0f172a;
+  border: 1.5px solid rgba(168, 85, 247, 0.65);
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.28);
   overflow: hidden;
-  transition: transform 0.25s var(--ease-smooth);
+  flex-shrink: 0;
 }
 
-.emblem-box:hover { transform: scale(1.04); }
-
-.emblem-box img {
+.app-icon-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.gov-sub {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #cbd5e1;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
+.app-title-group { min-width: 0; }
 
-.gov-header h1 {
-  font-family: 'Noto Sans', sans-serif;
-  font-size: 20px;
+.app-title-group h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15.5px;
   font-weight: 800;
   letter-spacing: 0.2px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 5px;
   line-height: 1.2;
 }
 
-.gov-portal-desc {
-  font-size: 11.5px;
-  color: #e2e8f0;
-  margin-top: 2px;
-}
-
-.header-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-end;
-}
-
-.check-slot-btn {
-  background: #ffffff;
-  color: var(--navy);
-  border: 1px solid #ffffff;
-  border-radius: 4px;
-  padding: 7px 11px;
-  font-size: 10.5px;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
+.verified-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 9px;
   flex-shrink: 0;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.check-slot-btn:hover { background: #e2e8f0; }
-
-.check-slot-btn.active-view {
-  background: var(--saffron);
-  color: #ffffff;
-  border-color: var(--saffron);
+.app-subtitle {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.logout-btn {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 4px;
-  padding: 4px 9px;
-  font-size: 10px;
+.topbar-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-chip-btn {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-main);
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
-  display: none;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.logout-btn:hover {
-  background: rgba(239, 68, 68, 0.9);
-  border-color: #ef4444;
-}
-
-/* NOTICE & COUNTDOWN BAR */
-.notice-strip {
-  background: #fff8eb;
-  border-bottom: 1px solid #fde68a;
-  padding: 8px 14px;
-  font-size: 11.5px;
-  color: #92400e;
-}
-
-.notice-inner {
-  max-width: 560px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.notice-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 210px;
-}
-
-.notice-badge {
-  background: #d97706;
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 3px;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.countdown-pill {
-  background: #fef3c7;
-  border: 1px solid #f59e0b;
-  color: #78350f;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  min-width: 162px;
-  text-align: center;
-}
-
-/* MAIN CONTAINER */
-.container {
-  max-width: 560px;
-  width: 100%;
-  margin: 18px auto 36px;
-  padding: 0 14px;
-  flex: 1;
-}
-
-/* OFFICIAL STEPPER */
-.stepper-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-}
-
-.progress {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.progress-item {
-  flex: 1;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 11.5px;
-  color: var(--muted);
-  font-weight: 600;
-  transition: color 0.25s ease;
-  user-select: none;
-}
-
-.progress-item.done { cursor: pointer; }
-
-.progress-item span {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  background: #e2e8f0;
-  color: #475569;
-  font-size: 11.5px;
-  font-weight: 800;
-  transition: all 0.25s var(--ease-smooth);
-}
-
-.progress-item.active {
-  color: var(--navy);
-  font-weight: 800;
-}
-
-.progress-item.active span {
-  background: var(--navy);
-  color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(11, 44, 89, 0.14);
-}
-
-.progress-item.done {
-  color: var(--green);
-  font-weight: 700;
-}
-
-.progress-item.done span {
-  background: var(--green);
-  color: #ffffff;
-}
-
-.progress-line {
-  height: 2px;
-  flex: 0.35;
-  background: #cbd5e1;
-  transition: background 0.3s ease;
-}
-
-.progress-line.done { background: var(--green); }
-
-/* FORM PANEL */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-}
-
-.card-banner {
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border);
-  padding: 13px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.card-banner h2 {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--navy);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.form-code {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--muted);
-  background: #e2e8f0;
-  padding: 3px 7px;
-  border-radius: 3px;
+  gap: 4px;
   white-space: nowrap;
+  transition: transform 0.14s ease, background 0.18s ease;
 }
 
-.card-body { padding: 20px 18px; }
+.icon-chip-btn:active { transform: scale(0.95); }
+.icon-chip-btn:hover { background: var(--app-surface-3); }
 
-.screen { display: none; }
-.screen.active {
-  display: block;
-  animation: fadeSlideUp 0.24s var(--ease-smooth);
-}
-
-.section-desc {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-/* SAVED RECEIPT RECOVERY BANNER */
-.saved-receipt-bar {
+.icon-chip-btn.danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.38);
+  color: #ef4444;
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #eff6ff;
-  border: 1px solid #93c5fd;
-  border-radius: 4px;
-  padding: 9px 12px;
-  margin-bottom: 14px;
-  font-size: 11.5px;
-  color: var(--navy);
 }
 
-.saved-receipt-bar.active { display: flex; }
-
-.saved-receipt-btn {
-  background: var(--navy);
-  color: #ffffff;
-  border: none;
-  border-radius: 3px;
-  padding: 5px 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.saved-receipt-btn:hover { background: var(--navy-dark); }
-
-/* LOGIN SPECIFIC STYLES */
-.auth-shield {
-  background: var(--navy-light);
-  border: 1px solid #bfdbfe;
-  border-left: 4px solid var(--navy);
-  border-radius: 4px;
-  padding: 14px;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.auth-shield-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  background: var(--navy);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.auth-shield h3 {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--navy);
-  margin-bottom: 3px;
-}
-
-.auth-shield p {
-  font-size: 11.5px;
-  color: #334155;
-  line-height: 1.5;
-}
-
-.code-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.code-input-wrap input {
-  padding-left: 52px !important;
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 14px;
-  height: 46px;
-}
-
-.code-input-icon {
-  position: absolute;
-  left: 1px;
-  top: 1px;
-  bottom: 1px;
-  width: 42px;
-  background: #f1f5f9;
-  border-right: 1px solid #cbd5e1;
-  border-radius: 4px 0 0 4px;
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.login-alert {
-  display: none;
-  padding: 10px 12px;
-  border-radius: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  margin-bottom: 15px;
-  line-height: 1.5;
-  animation: fadeSlideUp 0.2s ease;
-}
-
-.login-alert.error {
-  display: block;
-  background: var(--red-bg);
-  border: 1px solid #fca5a5;
-  color: var(--red);
-}
-
-.login-alert.success {
-  display: block;
-  background: var(--green-bg);
-  border: 1px solid #86efac;
-  color: var(--green);
-}
-
-.login-alert.loading {
-  display: block;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
-  color: #92400e;
-}
-
-.verified-row {
+/* LIVE TICKER / COUNTDOWN RIBBON */
+.app-live-ribbon {
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.12));
+  border-bottom: 1px solid var(--app-border);
+  padding: 7px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  font-size: 11px;
 }
 
-.verified-pill {
+.ribbon-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--green-bg);
-  color: var(--green);
-  border: 1px solid #86efac;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 5px 10px;
-  border-radius: 4px;
-}
-
-.live-quota-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #f8fafc;
-  color: var(--navy);
-  border: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 5px 10px;
-  border-radius: 4px;
+  color: var(--text-main);
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .live-dot {
-  display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #16a34a;
-  animation: pulseLive 1.5s infinite;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  flex-shrink: 0;
+  animation: pulseLive 1.4s infinite;
 }
 
-/* QUOTA FULL BANNER */
-.quota-full-banner {
-  display: none;
-  background: var(--red-bg);
-  border: 2px solid var(--red);
-  border-radius: 6px;
-  padding: 14px;
-  margin-bottom: 18px;
-  text-align: center;
-  color: var(--red);
-}
-
-.quota-full-banner.active { display: block; }
-.quota-full-banner h3 {
-  font-size: 14px;
+.countdown-chip {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+  font-size: 10.5px;
   font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.quota-full-banner p {
-  font-size: 11.5px;
-  color: #7f1d1d;
-}
-
-/* FEATURE #13: MULTI-TOURNAMENT / TIER SELECTOR BOX */
-.tier-selector-card {
-  background: #f0f9ff;
-  border: 1.5px solid #7dd3fc;
-  border-left: 4px solid #0284c7;
-  border-radius: 5px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.tier-selector-header {
+/* MAIN SCROLLABLE APP BODY */
+.app-content {
+  flex: 1;
+  padding: 16px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-content.is-logged-in {
+  padding-bottom: calc(92px + var(--safe-bottom));
+}
+
+.app-content.auth-centered {
+  justify-content: center;
+}
+
+/* APP CARD SURFACE */
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 20px;
+  padding: 18px 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  animation: appFadeUp 0.24s var(--ease-app);
+}
+
+.card-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 7px;
+  margin-bottom: 12px;
 }
 
-.tier-selector-label {
-  font-size: 10.5px;
+.card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: #0369a1;
+  color: var(--text-main);
 }
 
-.tier-fee-badge {
-  background: #0284c7;
-  color: #ffffff;
+.tag-pill {
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.36);
+  color: var(--primary);
   font-size: 10px;
   font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 3px;
-}
-
-.tier-select-input {
-  width: 100%;
-  height: 40px;
-  border: 1px solid #38bdf8;
-  background: #ffffff;
-  border-radius: 4px;
-  padding: 0 10px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--navy);
-  cursor: pointer;
-}
-
-.tier-meta-note {
-  font-size: 11px;
-  color: #334155;
-  margin-top: 6px;
-  font-weight: 500;
-}
-
-/* CLICKABLE SLOT SELECTOR TRIGGER BOX */
-.slot-selector-box {
-  background: #f8fafc;
-  border: 1.5px solid #94a3b8;
-  border-left: 4px solid var(--navy);
-  border-radius: 5px;
-  padding: 12px 14px;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-}
-
-.slot-selector-box:hover,
-.slot-selector-box:focus-visible {
-  background: #eff6ff;
-  border-color: var(--navy);
-  box-shadow: 0 3px 10px rgba(11, 44, 89, 0.08);
-  outline: none;
-}
-
-.slot-selector-box.has-slot {
-  background: #fff7ed;
-  border-color: #fb923c;
-  border-left-color: var(--saffron);
-}
-
-.slot-selector-label {
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--muted);
-  margin-bottom: 3px;
-}
-
-.slot-selector-value {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--navy);
-}
-
-.slot-selector-box.has-slot .slot-selector-value {
-  color: #c2410c;
-}
-
-.slot-selector-sub {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.slot-selector-action {
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
   white-space: nowrap;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* HERO LOGIN BANNER */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(168, 85, 247, 0.12));
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  flex-shrink: 0;
-}
-
-.slot-selector-box.has-slot .slot-selector-action {
-  background: var(--saffron);
-}
-
-/* SECTION DIVIDER */
-.sub-section-title {
-  font-size: 12px;
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  color: var(--primary);
+  font-size: 10px;
   font-weight: 800;
-  color: var(--navy);
-  background: var(--navy-light);
-  padding: 7px 10px;
-  border-radius: 4px;
-  margin-bottom: 14px;
-  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
   letter-spacing: 0.4px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
-.field { margin-bottom: 14px; }
+.hero-banner h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 5px;
+}
+
+.hero-banner p {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+/* FORM FIELDS & INPUTS */
+.field { margin-bottom: 13px; }
 
 .field-row {
   display: grid;
@@ -815,44 +473,385 @@ label {
   display: block;
   font-size: 11.5px;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-sub);
   margin-bottom: 6px;
 }
 
-label .req { color: #dc2626; }
-label .opt { color: #64748b; font-weight: 500; font-size: 10.5px; }
+label .req { color: #ef4444; }
+label .opt { color: var(--text-dim); font-weight: 500; font-size: 10.5px; }
 
 input[type="text"],
 input[type="tel"],
 select {
   width: 100%;
-  height: 42px;
-  border: 1px solid #94a3b8;
-  background: #ffffff;
-  border-radius: 4px;
-  padding: 0 12px;
+  height: 44px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 12px;
+  padding: 0 13px;
   font-size: 13px;
-  color: #0f172a;
+  color: var(--text-main);
   outline: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+html:not([data-theme="light"]) input[type="text"],
+html:not([data-theme="light"]) input[type="tel"],
+html:not([data-theme="light"]) select {
+  color-scheme: dark;
+}
+
+select option {
+  background: var(--app-surface);
+  color: var(--text-main);
+}
+
 input:focus, select:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(11, 44, 89, 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
 input.input-error {
   border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.24);
 }
 
-input::placeholder { color: #94a3b8; }
+input::placeholder { color: var(--text-dim); }
+
+.code-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.code-input-wrap input {
+  padding-left: 44px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  height: 48px;
+}
+
+.code-input-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* ALERTS & INFO NOTES */
+.login-alert {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 13px;
+  line-height: 1.45;
+  animation: appFadeUp 0.2s ease;
+}
+
+.login-alert.error {
+  display: block;
+  background: var(--red-bg);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #ef4444;
+}
+
+.login-alert.success {
+  display: block;
+  background: var(--green-bg);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #10b981;
+}
+
+.login-alert.loading {
+  display: block;
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #f59e0b;
+}
+
+.info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin: 14px 0;
+}
+
+.info-note svg {
+  flex-shrink: 0;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+/* BUTTONS */
+.btn {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px var(--primary-glow);
+  transition: transform 0.14s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:active:not(:disabled) { transform: scale(0.98); }
+
+.btn:disabled {
+  background: var(--app-surface-3);
+  color: var(--text-dim);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+}
+
+.btn-saffron {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+}
+
+.btn-ghost {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-main);
+  box-shadow: none;
+  margin-top: 9px;
+  font-weight: 700;
+}
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active {
+  display: block;
+  animation: appFadeUp 0.22s var(--ease-app);
+}
+
+/* VERIFIED & QUOTA ROW */
+.verified-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.verified-pill {
+  background: var(--green-bg);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.live-quota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.saved-receipt-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-size: 11.5px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.saved-receipt-bar.active { display: flex; }
+
+.saved-receipt-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quota-full-banner {
+  display: none;
+  background: var(--red-bg);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #ef4444;
+}
+
+.quota-full-banner.active { display: block; }
+.quota-full-banner h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 3px; }
+.quota-full-banner p { font-size: 11.5px; color: var(--text-sub); }
+
+/* TOURNAMENT TIER CARD */
+.tier-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(59, 130, 246, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tier-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #0284c7;
+}
+
+html:not([data-theme="light"]) .tier-label { color: #7dd3fc; }
+
+.tier-badge {
+  background: rgba(14, 165, 233, 0.24);
+  color: #0369a1;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+html:not([data-theme="light"]) .tier-badge { color: #bae6fd; }
+
+.tier-meta {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 7px;
+  line-height: 1.45;
+}
+
+/* PREFERRED SLOT WIDGET */
+.slot-widget {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.slot-widget:hover { border-color: var(--primary); }
+
+.slot-widget.has-slot {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.slot-widget-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+
+.slot-widget-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.slot-widget.has-slot .slot-widget-val { color: #f97316; }
+
+.slot-widget-sub {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.slot-widget-pill {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.slot-widget.has-slot .slot-widget-pill { background: var(--accent); }
+
+/* SECTION SUB-DIVIDER & PLAYERS */
+.sub-divider {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
 
 .players {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 9px;
   margin-bottom: 10px;
 }
 
@@ -864,263 +863,164 @@ input::placeholder { color: #94a3b8; }
   left: 1px;
   top: 1px;
   bottom: 1px;
-  width: 30px;
-  background: #f1f5f9;
-  border-right: 1px solid #cbd5e1;
-  border-radius: 3px 0 0 3px;
+  width: 31px;
+  background: rgba(100, 116, 139, 0.12);
+  border-right: 1px solid var(--app-border);
+  border-radius: 11px 0 0 11px;
   display: grid;
   place-items: center;
-  color: var(--navy);
-  font-size: 11px;
+  color: var(--primary);
+  font-size: 10.5px;
   font-weight: 800;
   pointer-events: none;
 }
 
 .sub-toggle-btn {
-  background: #f8fafc;
-  border: 1px dashed #94a3b8;
-  color: var(--navy);
+  width: 100%;
+  background: var(--app-surface-2);
+  border: 1px dashed var(--app-border-strong);
+  color: var(--primary);
   font-size: 11.5px;
   font-weight: 700;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 9px 12px;
+  border-radius: 11px;
   cursor: pointer;
-  width: 100%;
-  margin-bottom: 14px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.sub-toggle-btn:hover {
-  background: var(--navy-light);
-  border-color: var(--navy);
+  margin-bottom: 12px;
 }
 
 .sub-player-wrap {
   display: none;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .sub-player-wrap.active {
   display: block;
-  animation: fadeSlideUp 0.2s ease;
+  animation: appFadeUp 0.2s ease;
 }
 
-.info-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 11px 12px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  color: #334155;
-  font-size: 11.5px;
-  line-height: 1.6;
-  margin: 16px 0;
-}
-
-.info-box svg {
-  flex-shrink: 0;
-  color: var(--navy);
-  margin-top: 2px;
-}
-
-/* OFFICIAL BUTTONS */
-.btn {
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--navy);
-  border-radius: 4px;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-decoration: none;
-  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
-}
-
-.btn:hover:not(:disabled) {
-  background: var(--navy-dark);
-  box-shadow: 0 3px 8px rgba(11, 44, 89, 0.18);
-}
-
-.btn:active:not(:disabled) { transform: scale(0.99); }
-
-.btn:disabled {
-  background: #cbd5e1;
-  border-color: #cbd5e1;
-  color: #64748b;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.btn-green {
-  background: var(--green);
-  border-color: var(--green);
-  color: #ffffff;
-}
-
-.btn-green:hover:not(:disabled) {
-  background: #0f5c28;
-  box-shadow: 0 3px 8px rgba(19, 115, 51, 0.2);
-}
-
-.btn-saffron {
-  background: #ea580c;
-  border-color: #ea580c;
-  color: #ffffff;
-}
-
-.btn-saffron:hover:not(:disabled) { background: #c2410c; }
-
-.btn-back {
-  background: #ffffff;
-  color: #334155;
-  border: 1px solid #94a3b8;
-  margin-top: 9px;
-  font-weight: 600;
-}
-
-.btn-back:hover:not(:disabled) {
-  background: #f1f5f9;
-  color: #0f172a;
-  box-shadow: none;
-}
-
-/* PAYMENT CHALLAN BOX */
-.payment-card {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 18px 14px;
+/* PAYMENT SCREEN STYLES */
+.payment-box {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 16px;
+  padding: 16px 14px;
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-.payment-card h3 {
-  font-size: 15px;
+.payment-box h3 {
+  font-size: 14.5px;
   font-weight: 800;
-  color: var(--navy);
-  margin-bottom: 4px;
+  color: var(--text-main);
+  margin-bottom: 3px;
 }
 
-.payment-card p {
-  color: var(--muted);
+.payment-box p {
   font-size: 11.5px;
+  color: var(--text-sub);
 }
 
 .challan-tier-tag {
   display: inline-block;
   margin-top: 8px;
-  background: var(--navy-light);
-  border: 1px solid #bfdbfe;
-  color: var(--navy);
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--primary);
   font-size: 11px;
   font-weight: 800;
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
-.qr-wrapper {
+.qr-frame {
   display: inline-block;
-  padding: 10px;
   background: #ffffff;
-  border: 1px solid #94a3b8;
-  border-radius: 6px;
-  margin: 14px 0 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  border-radius: 16px;
+  margin: 13px 0 8px;
+  border: 2px solid var(--accent);
   cursor: zoom-in;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
 }
 
-.qr-wrapper:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(11, 44, 89, 0.14);
-}
-
-.qr-wrapper img {
+.qr-frame img {
   display: block;
-  width: 195px;
-  height: 195px;
+  width: 185px;
+  height: 185px;
   object-fit: contain;
 }
 
-.qr-action-row {
+.qr-sync-status {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+
+.qr-upi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.38);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.qr-actions-row {
   display: flex;
-  gap: 8px;
   justify-content: center;
+  gap: 8px;
   flex-wrap: wrap;
-  margin: 8px 0 10px;
+  margin-bottom: 12px;
 }
 
 .qr-mini-btn {
-  background: #ffffff;
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  font-size: 11px;
+  background: var(--app-surface-3);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-main);
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 4px;
-  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 10px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.qr-mini-btn:hover {
-  background: var(--navy);
-  color: #ffffff;
-}
-
-.qr-instruction {
-  font-size: 11.5px;
-  color: #334155;
-  font-weight: 600;
-}
-
-.warning {
+.warning-box {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: var(--warning-bg);
-  border: 1px solid var(--warning-border);
-  border-radius: 4px;
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-radius: 12px;
   padding: 10px 12px;
   font-size: 11px;
-  color: var(--warning-text);
+  color: #d97706;
   text-align: left;
-  line-height: 1.6;
-  margin-top: 12px;
+  line-height: 1.5;
 }
 
-.warning svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
+html:not([data-theme="light"]) .warning-box { color: #fde68a; }
 
 .payment-check {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #f0fdf4;
-  border: 1px solid #86efac;
+  background: var(--green-bg);
+  border: 1px solid rgba(16, 185, 129, 0.35);
   padding: 12px;
-  border-radius: 4px;
-  margin: 14px 0;
-  text-align: left;
+  border-radius: 13px;
+  margin: 12px 0;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
-
-.payment-check:hover { background: #dcfce7; }
 
 .payment-check input[type="checkbox"] {
   width: 18px;
@@ -1128,169 +1028,130 @@ input::placeholder { color: #94a3b8; }
   min-width: 18px;
   accent-color: var(--green);
   margin-top: 2px;
-  cursor: pointer;
 }
 
 .payment-check strong {
   display: block;
   font-size: 12px;
-  color: #14532d;
-  margin-bottom: 3px;
+  color: #10b981;
+  margin-bottom: 2px;
 }
 
 .payment-check small {
   display: block;
-  color: #166534;
   font-size: 11px;
-  line-height: 1.5;
+  color: var(--text-sub);
+  line-height: 1.45;
 }
 
-.status {
+.status-pill-bar {
   text-align: center;
   font-size: 11.5px;
   font-weight: 600;
-  color: #92400e;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
-  border-radius: 4px;
-  padding: 9px;
+  color: #d97706;
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 11px;
+  padding: 9px 10px;
+  margin-bottom: 13px;
+}
+
+html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
+
+.status-pill-bar.ready {
+  color: #10b981;
+  background: var(--green-bg);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* REVIEW SUMMARY LIST */
+.summary-list {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  overflow: hidden;
   margin-bottom: 14px;
-  transition: all 0.25s ease;
 }
 
-.status.ready {
-  color: #14532d;
-  background: #dcfce7;
-  border-color: #86efac;
-}
-
-/* OFFICIAL SUMMARY TABLE */
-.summary-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 14px 0 16px;
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--app-border);
   font-size: 12px;
-  border: 1px solid var(--border);
 }
 
-.summary-table th {
-  background: var(--navy);
-  color: #ffffff;
-  text-align: left;
-  padding: 9px 12px;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-
-.summary-table td {
-  padding: 8px 12px;
-  border-top: 1px solid var(--border-light);
-}
-
-.summary-table td:first-child {
-  background: #f8fafc;
-  color: var(--muted);
-  font-weight: 600;
-  width: 42%;
-}
-
-.summary-table td:last-child {
-  font-weight: 700;
-  color: #0f172a;
+.summary-row:last-child { border-bottom: none; }
+.summary-row span:first-child { color: var(--text-sub); font-weight: 600; }
+.summary-row span:last-child {
+  color: var(--text-main);
+  font-weight: 800;
+  text-align: right;
   word-break: break-word;
 }
 
-/* FEATURE #5: TRACK MY APPLICATION / BOOKING STATUS STYLES */
+/* TRACK STATUS & SLOT REGISTER */
 .track-search-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-.track-search-row input {
-  flex: 1;
-}
-
-.track-search-row .btn {
-  width: auto;
-  padding: 0 16px;
-  white-space: nowrap;
-}
+.track-search-row input { flex: 1; }
+.track-search-row .btn { width: auto; padding: 0 18px; }
 
 .track-result-box {
   display: none;
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  padding: 15px;
-  margin-bottom: 14px;
-  background: #f8fafc;
-  animation: fadeSlideUp 0.22s ease;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 12px;
 }
 
 .track-result-box.active { display: block; }
-.track-result-box.status-allotted {
-  background: #f0fdf4;
-  border-color: #86efac;
-  border-left: 5px solid var(--green);
-}
-.track-result-box.status-pending {
-  background: #fffbeb;
-  border-color: #fcd34d;
-  border-left: 5px solid var(--amber);
-}
-.track-result-box.status-notfound {
-  background: #fef2f2;
-  border-color: #fca5a5;
-  border-left: 5px solid var(--red);
-}
+.track-result-box.status-allotted { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.1); }
+.track-result-box.status-pending { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.1); }
+.track-result-box.status-notfound { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.1); }
 
 .track-result-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .track-result-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--text-main);
 }
 
 .track-result-meta {
-  font-size: 12px;
-  color: #334155;
-  line-height: 1.6;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.55;
 }
 
-/* LIVE SLOT REGISTRY TABLE & SEARCH */
 .slot-filter-bar {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.slot-filter-bar input {
-  flex: 1;
-  height: 38px;
-  font-size: 12px;
-}
-
-.slot-filter-bar select {
-  width: 130px;
-  height: 38px;
-  font-size: 12px;
-  font-weight: 600;
-}
+.slot-filter-bar input { flex: 1; height: 40px; font-size: 12px; }
+.slot-filter-bar select { width: 105px; flex-shrink: 0; height: 40px; font-size: 12px; }
 
 .slot-table-wrap {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  max-height: 410px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  max-height: 360px;
   overflow-y: auto;
-  margin: 10px 0 14px;
+  background: var(--app-surface-2);
+  margin-bottom: 10px;
 }
 
 .slot-table {
@@ -1302,195 +1163,311 @@ input::placeholder { color: #94a3b8; }
 .slot-table thead th {
   position: sticky;
   top: 0;
-  background: var(--navy);
-  color: #ffffff;
-  padding: 10px 12px;
+  background: var(--app-surface-3);
+  color: var(--primary);
+  padding: 9px 12px;
   text-align: left;
-  font-size: 11px;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
   z-index: 2;
 }
 
-.slot-table tbody tr:nth-child(even) { background: #f8fafc; }
 .slot-table tbody tr.vacant-row { cursor: pointer; }
-.slot-table tbody tr.vacant-row:hover { background: #dcfce7; }
+.slot-table tbody tr.vacant-row:hover { background: rgba(16, 185, 129, 0.12); }
 
 .slot-table td {
   padding: 9px 12px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--app-border);
 }
 
-.slot-id-cell {
-  font-weight: 800;
-  color: var(--navy);
-  width: 85px;
-}
-
-.slot-team-cell {
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.slot-team-cell.empty {
-  color: #15803d;
-  font-weight: 600;
-  font-style: normal;
-}
+.slot-id-cell { font-weight: 800; color: var(--primary); width: 78px; }
+.slot-team-cell { font-weight: 700; color: var(--text-main); }
+.slot-team-cell.empty { color: #10b981; font-weight: 600; }
 
 .badge-status {
   display: inline-block;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   padding: 3px 8px;
-  border-radius: 3px;
+  border-radius: 999px;
   text-transform: uppercase;
 }
 
-.badge-avail {
-  background: var(--green-bg);
-  color: var(--green);
-  border: 1px solid #86efac;
-}
-
-.badge-pending {
-  background: var(--amber-bg);
-  color: var(--amber);
-  border: 1px solid #fcd34d;
-}
-
-.badge-booked {
-  background: #fee2e2;
-  color: #b91c1c;
-  border: 1px solid #fca5a5;
-}
+.badge-avail { background: var(--green-bg); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-pending { background: var(--amber-bg); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-booked { background: var(--red-bg); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
 
 .slot-message {
-  font-size: 11.5px;
-  color: var(--muted);
-  background: #f8fafc;
-  border: 1px solid var(--border-light);
-  padding: 10px;
-  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-sub);
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  padding: 8px 10px;
+  border-radius: 10px;
   text-align: center;
 }
 
-/* FEATURE #49: CAPTAIN CONTACT CARD (FOOTER + MODAL) */
-.desk-contact-strip {
-  max-width: 560px;
-  margin: 0 auto 14px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  padding: 12px 14px;
+/* SETTINGS SCREEN STYLES */
+.settings-group {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.settings-group-header {
+  padding: 9px 13px;
+  background: rgba(100, 116, 139, 0.08);
+  border-bottom: 1px solid var(--app-border);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--primary);
+}
+
+.settings-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  text-align: left;
+  gap: 12px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--app-border);
 }
 
-.desk-contact-info strong {
-  display: block;
-  font-size: 12px;
-  color: #ffffff;
+.settings-item:last-child { border-bottom: none; }
+
+.settings-item-info {
+  flex: 1;
+  min-width: 0;
 }
 
-.desk-contact-info span {
+.settings-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.settings-item-desc {
   font-size: 11px;
-  color: #cbd5e1;
+  color: var(--text-sub);
+  line-height: 1.4;
 }
 
-.desk-contact-btns {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
+/* THEME SEGMENTED PILLS */
+.theme-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 13px 13px;
 }
 
-.desk-action-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
-  border-radius: 4px;
+.theme-choice {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-sub);
+  border-radius: 11px;
+  padding: 9px 6px;
   font-size: 11px;
   font-weight: 800;
-  text-decoration: none;
   cursor: pointer;
-  border: none;
-  transition: opacity 0.15s ease;
-}
-
-.desk-action-link:hover { opacity: 0.9; }
-
-.desk-wa {
-  background: #16a34a;
-  color: #ffffff;
-}
-
-.desk-call {
-  background: #ffffff;
-  color: var(--navy);
-}
-
-/* OFFICIAL FOOTER */
-.gov-footer {
-  background: #0f172a;
-  color: #94a3b8;
   text-align: center;
-  padding: 18px 14px;
-  font-size: 11px;
-  line-height: 1.7;
-  border-top: 3px solid var(--navy);
+  transition: all 0.16s ease;
 }
 
-.gov-footer strong { color: #ffffff; }
+.theme-choice.active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: var(--primary);
+  color: var(--primary);
+}
 
-/* MODALS */
+/* TOGGLE SWITCH */
+.switch-wrap {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch-wrap input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--app-surface-3);
+  border: 1px solid var(--app-border-strong);
+  transition: 0.22s;
+  border-radius: 999px;
+}
+
+.switch-slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
+  transition: 0.22s;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.switch-wrap input:checked + .switch-slider {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.switch-wrap input:checked + .switch-slider::before {
+  transform: translateX(20px);
+}
+
+.settings-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mini-action-card {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 13px;
+  padding: 11px 10px;
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  transition: border-color 0.16s ease, transform 0.12s ease;
+}
+
+.mini-action-card:active { transform: scale(0.97); }
+.mini-action-card:hover { border-color: var(--primary); }
+.mini-action-card small { font-size: 10px; color: var(--text-sub); font-weight: 500; }
+
+/* FIXED NATIVE BOTTOM NAVIGATION BAR (5 TABS) */
+.app-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 50;
+  background: var(--bottomnav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--app-border-strong);
+  padding: 7px 6px calc(8px + var(--safe-bottom));
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.app-bottom-nav.visible {
+  display: grid;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  border-radius: 12px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.nav-tab:active { transform: scale(0.94); }
+
+.nav-tab svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-tab.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--primary);
+}
+
+/* BOTTOM SHEET MODALS */
 .modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
+  background: rgba(3, 5, 8, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: none;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 16px;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(3px);
 }
 
 .modal-overlay.active { display: flex; }
 
-.modal {
+.bottom-sheet {
   width: 100%;
-  max-width: 400px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--green);
-  border-radius: 6px;
-  padding: 20px 18px;
-  text-align: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  animation: modalPop 0.24s var(--ease-smooth);
-}
-
-.modal.rules-modal,
-.modal.picker-modal {
   max-width: 480px;
-  border-top-color: var(--navy);
-  text-align: left;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--app-surface);
+  border-top: 1px solid var(--app-border-strong);
+  border-radius: 24px 24px 0 0;
+  padding: 12px 18px calc(22px + var(--safe-bottom));
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.65);
+  animation: sheetSlideUp 0.25s var(--ease-app);
 }
 
-/* SLOT PICKER LIST MODAL ITEMS */
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  margin: 0 auto 14px;
+}
+
+.bottom-sheet h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.bottom-sheet p {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
 .picker-list-wrap {
-  max-height: 360px;
+  max-height: 330px;
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  margin: 10px 0 14px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  background: var(--app-surface-2);
+  margin-bottom: 14px;
 }
 
 .picker-item {
@@ -1498,22 +1475,21 @@ input::placeholder { color: #94a3b8; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border-light);
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--app-border);
   cursor: pointer;
   transition: background 0.14s ease;
 }
 
 .picker-item:last-child { border-bottom: none; }
-.picker-item:hover:not(.disabled) { background: #eff6ff; }
+.picker-item:hover:not(.disabled) { background: rgba(59, 130, 246, 0.1); }
 .picker-item.selected {
-  background: #fff7ed;
-  border-left: 4px solid var(--saffron);
+  background: rgba(249, 115, 22, 0.15);
+  border-left: 3px solid var(--accent);
 }
 .picker-item.disabled {
-  background: #f8fafc;
+  opacity: 0.55;
   cursor: not-allowed;
-  opacity: 0.78;
 }
 
 .picker-item-left {
@@ -1523,115 +1499,86 @@ input::placeholder { color: #94a3b8; }
 }
 
 .picker-item-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--text-main);
 }
 
 .picker-item-sub {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--text-sub);
 }
 
-.modal-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--green-bg);
-  border: 1px solid #86efac;
-  display: grid;
-  place-items: center;
-  color: var(--green);
-  margin: 0 auto 12px;
-}
-
-.modal h2 {
-  font-size: 17px;
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.modal p {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
+/* RULES & POINTS TABLE */
 .rules-list {
   font-size: 12px;
-  color: #334155;
+  color: var(--text-sub);
   line-height: 1.6;
   padding-left: 16px;
   margin-bottom: 14px;
 }
 
-.rules-list li { margin-bottom: 5px; }
+.rules-list li { margin-bottom: 6px; }
 
 .pts-grid {
   width: 100%;
   border-collapse: collapse;
   font-size: 11.5px;
   margin-bottom: 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--app-surface-2);
 }
 
 .pts-grid th {
-  background: var(--navy);
-  color: #fff;
-  padding: 6px 10px;
+  background: var(--app-surface-3);
+  color: var(--primary);
+  padding: 8px 10px;
   text-align: left;
+  font-size: 10.5px;
+  text-transform: uppercase;
 }
 
 .pts-grid td {
-  padding: 6px 10px;
-  border-top: 1px solid var(--border-light);
+  padding: 7px 10px;
+  border-top: 1px solid var(--app-border);
+  color: var(--text-main);
   font-weight: 600;
 }
 
 .copy-status {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--green);
+  color: #10b981;
+  text-align: center;
   margin-top: 8px;
   min-height: 16px;
 }
 
-/* FULL-SCREEN QR VIEWER OVERLAY */
+/* FULL-SCREEN QR VIEWER */
 .qr-fullscreen-overlay {
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: #0b1324;
+  background: #050811;
   color: #ffffff;
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
-  animation: fadeSlideUp 0.2s var(--ease-smooth);
+  padding: var(--safe-top) 0 var(--safe-bottom);
 }
 
 .qr-fullscreen-overlay.active { display: flex; }
 
 .qr-fs-topbar {
-  background: var(--navy);
-  border-bottom: 3px solid var(--saffron);
-  padding: 13px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-.qr-fs-title {
+  padding: 14px 16px;
+  text-align: center;
   font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: 0.6px;
-  color: #ffffff;
-  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .qr-fs-center {
@@ -1641,140 +1588,99 @@ input::placeholder { color: #94a3b8; }
   align-items: center;
   justify-content: center;
   padding: 20px 16px;
-  text-align: center;
 }
 
 .qr-fs-card {
   background: #ffffff;
   padding: 14px;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  border: 3px solid var(--saffron);
+  border-radius: 20px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 .qr-fs-card img {
   display: block;
-  width: min(82vw, 330px);
-  height: min(82vw, 330px);
+  width: min(80vw, 320px);
+  height: min(80vw, 320px);
   object-fit: contain;
 }
 
 .qr-fs-caption {
   margin-top: 14px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #cbd5e1;
+  text-align: center;
 }
 
 .qr-fs-bottombar {
-  background: #0f172a;
-  border-top: 1px solid #1e293b;
   padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   max-width: 480px;
   width: 100%;
   margin: 0 auto;
 }
 
-@media (max-width: 440px) {
-  .players, .field-row, .track-search-row { grid-template-columns: 1fr; flex-direction: column; }
-  .gov-header h1 { font-size: 17px; }
-  .emblem-box { width: 46px; height: 46px; }
-  .progress-item { font-size: 10.5px; gap: 5px; }
+@media (max-width: 390px) {
+  .players, .field-row, .settings-action-grid { grid-template-columns: 1fr; }
+  .track-search-row { flex-direction: column; }
+  .track-search-row .btn { width: 100%; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="tricolor-bar"></div>
-
-<div class="gov-utility-bar">
-  <div class="gov-utility-inner">
-    <span>
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b2c59" stroke-width="2.3">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      <span data-i18n="portalTag">OFFICIAL TOURNAMENT PORTAL</span>
-    </span>
-    <div class="utility-actions">
-      <!-- FEATURE #5: TRACK STATUS BUTTON -->
-      <button class="util-btn" id="openTrackBtn" type="button">
-        🔍 <span data-i18n="trackBtn">TRACK STATUS</span>
-      </button>
-      <!-- FEATURE #49: CAPTAIN CONTACT CARD BUTTON -->
-      <button class="util-btn" id="openContactBtn" type="button">
-        📞 <span data-i18n="contactBtn">DESK CONTACT</span>
-      </button>
-      <button class="util-btn" id="openRulesBtn" type="button">
-        📋 <span data-i18n="rulesBtn">RULES</span>
-      </button>
-      <button class="util-btn" id="langToggleBtn" type="button">
-        🌐 हिंदी / EN
-      </button>
-    </div>
-  </div>
+<!-- GLOBAL APP TOAST -->
+<div class="app-toast" id="appToast" role="status" aria-live="polite">
+  <span id="appToastIcon">✓</span>
+  <span id="appToastText">Ready</span>
 </div>
 
-<header class="gov-header">
-  <div class="gov-header-inner">
-    <div class="brand-group">
-      <div class="emblem-box">
-        <img src="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9" alt="DJ eSports Official Logo">
+<div class="app-shell">
+
+  <!-- TOP APP BAR -->
+  <header class="app-topbar">
+    <div class="app-brand">
+      <div class="app-icon-wrap">
+        <img src="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9" alt="DJ eSports App Icon">
       </div>
-      <div>
-        <div class="gov-sub" data-i18n="authoritySub">ESPORTS TOURNAMENT AUTHORITY</div>
-        <h1>DJ ESPORTS</h1>
-        <div class="gov-portal-desc" data-i18n="portalDesc">Online Squad Slot Allocation & Verification System</div>
+      <div class="app-title-group">
+        <h1>DJ ESPORTS <span class="verified-tick">✓</span></h1>
+        <div class="app-subtitle" data-i18n="portalDesc">Official Squad Slot App</div>
       </div>
     </div>
 
-    <div class="header-actions">
-      <button class="check-slot-btn" id="openSlots" type="button" style="display:none;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-        </svg>
-        <span id="openSlotsLabel">SLOT STATUS</span>
-      </button>
-      <button class="logout-btn" id="logoutBtn" type="button">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
-        </svg>
-        LOGOUT
-      </button>
+    <div class="topbar-pills">
+      <button class="icon-chip-btn" id="langToggleBtn" type="button">🌐 हिंदी</button>
     </div>
+  </header>
+
+  <!-- LIVE STATUS & COUNTDOWN RIBBON -->
+  <div class="app-live-ribbon">
+    <div class="ribbon-status">
+      <span class="live-dot"></span>
+      <span id="noticeText">Booking Code required to unlock registration</span>
+    </div>
+    <span class="countdown-chip" id="countdownTimer">⏳ 00h : 00m : 00s</span>
   </div>
-</header>
 
-<div class="notice-strip">
-  <div class="notice-inner">
-    <div class="notice-left">
-      <span class="notice-badge">NOTICE</span>
-      <span id="noticeText">Authorized Booking Code verification is mandatory to access the registration portal.</span>
-    </div>
-    <span class="countdown-pill" id="countdownTimer">⏳ Closes In: 00h : 00m : 00s</span>
-  </div>
-</div>
+  <!-- MAIN SCROLLABLE CONTENT -->
+  <main class="app-content auth-centered" id="appContent">
 
-<div class="container">
+    <!-- TRACK APPLICATION / SLOT STATUS VIEW -->
+    <section class="app-card" id="trackStatusCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title">🔍 Track Squad Status</div>
+        <span class="tag-pill">LIVE LOOKUP</span>
+      </div>
 
-  <!-- FEATURE #5: STANDALONE TRACK APPLICATION / BOOKING STATUS TAB -->
-  <section class="card" id="trackStatusCard" style="display:none; margin-bottom:16px;">
-    <div class="card-banner">
-      <h2>🔍 Track Application & Slot Status</h2>
-      <span class="form-code">LIVE-LOOKUP</span>
-    </div>
-
-    <div class="card-body">
-      <p class="section-desc">
-        Enter your registered <strong>Squad / Team Name</strong> or <strong>Slot Number (e.g. 05)</strong> to check real-time allotment status from the official register.
+      <p class="section-hint">
+        Search your registered <strong>Squad Name</strong> or <strong>Slot Number (e.g. 05)</strong> to check real-time allotment.
       </p>
 
       <div class="track-search-row">
-        <input type="text" id="trackQueryInput" placeholder="Enter Squad Name or Slot No. (e.g. Soul or 05)">
-        <button type="button" class="btn" id="runTrackSearchBtn">CHECK STATUS</button>
+        <input type="text" id="trackQueryInput" placeholder="Squad Name or Slot No. (e.g. 05)">
+        <button type="button" class="btn" id="runTrackSearchBtn">CHECK</button>
       </div>
 
       <div class="track-result-box" id="trackResultBox">
@@ -1785,28 +1691,155 @@ input::placeholder { color: #94a3b8; }
         <div class="track-result-meta" id="trackResMeta">—</div>
       </div>
 
-      <button type="button" class="btn btn-back" id="closeTrackBtn">← Back to Portal</button>
-    </div>
-  </section>
+      <button type="button" class="btn btn-ghost" id="closeTrackBtn">← Back to Portal</button>
+    </section>
 
-  <!-- LOGIN GATE CARD -->
-  <section class="card" id="loginCard">
-    <div class="card-banner">
-      <h2 data-i18n="authGateTitle">Applicant Authentication Gate</h2>
-      <span class="form-code">AUTH-DJ25</span>
-    </div>
+    <!-- APP SETTINGS & PREFERENCES VIEW (ACCESSIBLE FROM BOTTOM NAV) -->
+    <section class="app-card" id="settingsCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title" data-i18n="settingsTitle">⚙️ App Settings &amp; Features</div>
+        <span class="tag-pill">v2.6 PRO</span>
+      </div>
 
-    <div class="card-body">
-      <div class="auth-shield">
-        <div class="auth-shield-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
+      <p class="section-hint" data-i18n="settingsDesc">
+        Customize app theme, live sync preferences, sound feedback, and manage saved squad profiles.
+      </p>
+
+      <!-- APPEARANCE & THEME -->
+      <div class="settings-group">
+        <div class="settings-group-header">🎨 Appearance &amp; Display</div>
+        <div class="settings-item" style="border-bottom:none; padding-bottom:4px;">
+          <div class="settings-item-info">
+            <div class="settings-item-title">App Visual Theme</div>
+            <div class="settings-item-desc">Switch between Midnight Dark, Cyber Neon, or Daylight mode</div>
+          </div>
         </div>
-        <div>
-          <h3 data-i18n="restrictedTitle">Restricted Tournament Access</h3>
-          <p data-i18n-html="restrictedDesc">Enter the official <strong>Booking Code</strong> issued by DJ ESPORTS desk to unlock the squad registration form.</p>
+        <div class="theme-pills" id="themeSelectorGroup">
+          <button type="button" class="theme-choice active" data-theme-val="dark">🌑 Midnight</button>
+          <button type="button" class="theme-choice" data-theme-val="cyber">🔮 Cyber Neon</button>
+          <button type="button" class="theme-choice" data-theme-val="light">☀️ Daylight</button>
         </div>
+
+        <div class="settings-item" style="border-top:1px solid var(--app-border);">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Compact Card Density</div>
+            <div class="settings-item-desc">Tighter spacing for one-handed mobile browsing</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optCompactMode">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Reduced Motion</div>
+            <div class="settings-item-desc">Disable slide &amp; bounce animations for battery saving</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optReducedMotion">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- LIVE SYNC & SMART AUTOMATION -->
+      <div class="settings-group">
+        <div class="settings-group-header">⚡ Smart Sync &amp; Feedback</div>
+
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Auto-Sync Live Slots (30s)</div>
+            <div class="settings-item-desc">Automatically refresh tournament slot availability every 30s</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optAutoSync">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Interactive Sound &amp; Haptics</div>
+            <div class="settings-item-desc">Subtle click tones &amp; vibration on slot selection and verification</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optSoundHaptics" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Remember Booking Code</div>
+            <div class="settings-item-desc">Keep your verified booking code saved across browser restarts</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optRememberCode" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Default Tournament Tier</div>
+            <div class="settings-item-desc">Pre-select your preferred lobby category automatically</div>
+          </div>
+          <select id="optDefaultTier" style="width:140px; height:36px; font-size:11px; flex-shrink:0;">
+            <option value="T1 Pro Scrims (Classic Squad)">T1 Pro Scrims</option>
+            <option value="T2 Contender Scrims (Classic Squad)">T2 Contender</option>
+            <option value="Underdog Rising Cup (Open Squad)">Underdog Cup</option>
+            <option value="TDM 4v4 Warehouse Clash">TDM 4v4</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ROSTER & DATA TOOLS -->
+      <div class="settings-group">
+        <div class="settings-group-header">🛠️ Squad Data &amp; Quick Tools</div>
+        <div style="padding: 12px 13px;">
+          <div class="settings-action-grid">
+            <button type="button" class="mini-action-card" id="settingsCopyRosterBtn">
+              <span>📋 Copy Roster Text</span>
+              <small>Copy saved squad IGNs</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsForceSyncBtn">
+              <span>🔄 Force Sync All</span>
+              <small>Refresh Slots &amp; QR now</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsClearDraftBtn">
+              <span>🧹 Clear Form Draft</span>
+              <small>Reset current form inputs</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsResetAllBtn">
+              <span>⚠️ Factory Reset App</span>
+              <small>Clear cache &amp; settings</small>
+            </button>
+          </div>
+
+          <div style="font-size:11px; color:var(--text-sub); display:flex; justify-content:space-between; padding-top:4px;">
+            <span>Active Session ID:</span>
+            <strong id="settingsAppIdLabel" style="color:var(--primary);">—</strong>
+          </div>
+
+          <button type="button" class="btn btn-danger" id="logoutBtn" style="display:none; margin-top:12px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            LOGOUT / EXIT SESSION
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-ghost" id="closeSettingsBtn" style="margin-top:0;">← Back to App</button>
+    </section>
+
+    <!-- LOGIN GATE VIEW -->
+    <section class="app-card" id="loginCard">
+      <div class="hero-banner">
+        <div class="hero-badge">🔒 AUTHORIZED ACCESS</div>
+        <h2 data-i18n="restrictedTitle">Squad Registration Gate</h2>
+        <p data-i18n-html="restrictedDesc">Enter the official <strong>Booking Code</strong> issued by DJ ESPORTS desk to unlock your squad slot form.</p>
       </div>
 
       <form id="loginForm" novalidate>
@@ -1814,141 +1847,109 @@ input::placeholder { color: #94a3b8; }
           <label for="bookingCodeInput"><span data-i18n="bookingCodeLabel">Official Booking Code</span> <span class="req">*</span></label>
           <div class="code-input-wrap">
             <div class="code-input-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                 <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
               </svg>
             </div>
-            <input id="bookingCodeInput" type="text" placeholder="Enter your Booking Code" autocomplete="off" required>
+            <input id="bookingCodeInput" type="text" placeholder="Enter Booking Code" autocomplete="off" required>
           </div>
         </div>
 
         <div class="login-alert" id="loginAlert"></div>
 
         <button class="btn" id="verifyLoginBtn" type="submit">
-          <span data-i18n="verifyBtn">VERIFY CODE & ACCESS PORTAL</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <span data-i18n="verifyBtn">UNLOCK REGISTRATION APP</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
           </svg>
         </button>
       </form>
 
-      <div class="info-box" style="margin-bottom:0;">
+      <div class="info-note" style="margin-bottom:0;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        <span><strong>Already Submitted?</strong> Use the <strong>🔍 TRACK STATUS</strong> button on the top bar anytime to check your slot confirmation.</span>
+        <span><strong>Authorized Desk Access:</strong> Enter your issued Booking Code above to unlock live slots, status tracking, and squad registration.</span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROTECTED PORTAL WRAPPER -->
-  <div id="portalWrapper" style="display:none;">
+    <!-- PROTECTED PORTAL VIEWS -->
+    <div id="portalWrapper" style="display:none; flex-direction:column; gap:14px;">
 
-    <!-- STEPPER -->
-    <div class="stepper-card" id="stepperBox">
-      <div class="progress">
-        <div class="progress-item active" id="step1">
-          <span>1</span><em style="font-style:normal" data-i18n="step1">Squad Form</em>
+      <!-- MAIN REGISTRATION CARD -->
+      <div class="app-card" id="mainFormCard">
+        <div class="card-header-row">
+          <div class="card-title" id="bannerTitle">Squad Registration</div>
+          <span class="tag-pill" id="appIdBadge">FORM-DJ25</span>
         </div>
-        <div class="progress-line" id="line1"></div>
-        <div class="progress-item" id="step2">
-          <span>2</span><em style="font-style:normal" data-i18n="step2">Fee Challan</em>
-        </div>
-        <div class="progress-line" id="line2"></div>
-        <div class="progress-item" id="step3">
-          <span>3</span><em style="font-style:normal" data-i18n="step3">E-Receipt</em>
-        </div>
-      </div>
-    </div>
 
-    <!-- MAIN APPLICATION FORM CARD -->
-    <main class="card" id="mainFormCard">
-      <div class="card-banner">
-        <h2 id="bannerTitle">Application Form — Squad Registration</h2>
-        <span class="form-code" id="appIdBadge">FORM-DJ25</span>
-      </div>
-
-      <div class="card-body">
-
-        <!-- SCREEN 1 -->
+        <!-- SCREEN 1: SQUAD DETAILS -->
         <section class="screen active" id="detailsScreen">
           <div class="verified-row">
-            <div class="verified-pill" id="activeCodeBadge">✓ Verified Code: —</div>
-            <div class="live-quota-pill"><i class="live-dot"></i><span id="capacityBadge">25 Total Slots</span></div>
+            <div class="verified-pill" id="activeCodeBadge">✓ Code: —</div>
+            <div class="live-quota-pill"><i class="live-dot"></i><span id="capacityBadge">25 Slots</span></div>
           </div>
 
           <div class="saved-receipt-bar" id="savedReceiptBar">
-            <span id="savedReceiptLabel">📄 Previous E-Receipt available</span>
-            <button type="button" class="saved-receipt-btn" id="restoreReceiptBtn">Open E-Receipt</button>
+            <span id="savedReceiptLabel">📄 Saved E-Receipt</span>
+            <button type="button" class="saved-receipt-btn" id="restoreReceiptBtn">Open Slip</button>
           </div>
 
           <div class="quota-full-banner" id="quotaFullBanner">
-            <h3>🚫 QUOTA FULL — 25/25 SLOTS ALLOTTED</h3>
-            <p>All 25 tournament slots have been allotted. New squad registrations are currently locked.</p>
+            <h3>🚫 QUOTA FULL — 25/25 SLOTS</h3>
+            <p>All 25 tournament slots are currently allotted.</p>
           </div>
 
-          <p class="section-desc" data-i18n-html="formDesc">
-            Fields marked with (<span style="color:#dc2626;font-weight:700">*</span>) are mandatory. Select your tournament tier and preferred slot below.
-          </p>
-
-          <!-- FEATURE #13: MULTI-TOURNAMENT / TIER SELECTOR -->
-          <div class="tier-selector-card">
-            <div class="tier-selector-header">
-              <span class="tier-selector-label">🏆 Tournament Tier / Category</span>
-              <span class="tier-fee-badge" id="tierModeTag">CLASSIC SQUAD</span>
+          <!-- TOURNAMENT TIER SELECTOR -->
+          <div class="tier-card">
+            <div class="tier-header">
+              <span class="tier-label">🏆 Tournament Tier</span>
+              <span class="tier-badge" id="tierModeTag">CLASSIC SQUAD</span>
             </div>
-            <select id="tournamentTierSelect" class="tier-select-input">
+            <select id="tournamentTierSelect">
               <option value="T1 Pro Scrims (Classic Squad)" data-tag="T1 PRO LOBBY" data-note="Invite & Verified Tier-1 Competitive Lobby · 3 Maps (Erangel, Miramar, Sanhok)">T1 Pro Scrims — Elite Competitive Lobby</option>
               <option value="T2 Contender Scrims (Classic Squad)" data-tag="T2 CONTENDER" data-note="Open Tier-2 Qualifier Lobby · Top 5 qualify to T1 Pro Scrims">T2 Contender Scrims — Qualifier Lobby</option>
               <option value="Underdog Rising Cup (Open Squad)" data-tag="UNDERDOG CUP" data-note="Special Underdog Squads Tournament · Fair-Play Monitored">Underdog Rising Cup — Open Squads</option>
               <option value="TDM 4v4 Warehouse Clash" data-tag="TDM 4V4" data-note="Knockout 4v4 Team Deathmatch · M416 / Slide Rules Apply">TDM 4v4 — Warehouse Knockout Clash</option>
             </select>
-            <div class="tier-meta-note" id="tierMetaNote">Invite & Verified Tier-1 Competitive Lobby · 3 Maps (Erangel, Miramar, Sanhok)</div>
+            <div class="tier-meta" id="tierMetaNote">Invite & Verified Tier-1 Competitive Lobby · 3 Maps (Erangel, Miramar, Sanhok)</div>
           </div>
 
-          <!-- CLICKABLE SLOT SELECTOR OPTION -->
-          <div class="slot-selector-box" id="openSlotPickerBtn" role="button" tabindex="0">
+          <!-- PREFERRED SLOT PICKER TRIGGER -->
+          <div class="slot-widget" id="openSlotPickerBtn" role="button" tabindex="0">
             <div>
-              <div class="slot-selector-label" data-i18n="slotPickerLabel">Preferred Tournament Slot</div>
-              <div class="slot-selector-value" id="slotSelectorValue">Auto-Allot (Next Available Slot)</div>
-              <div class="slot-selector-sub" data-i18n="slotPickerSub">Tap here to open live slot list &amp; select a vacant slot</div>
+              <div class="slot-widget-label" data-i18n="slotPickerLabel">Preferred Slot</div>
+              <div class="slot-widget-val" id="slotSelectorValue">Auto-Allot (Next Available Slot)</div>
+              <div class="slot-widget-sub" data-i18n="slotPickerSub">Tap to pick a vacant slot from live list</div>
             </div>
-            <div class="slot-selector-action">
-              <span data-i18n="selectSlotBtn">Select Slot</span> ▾
-            </div>
+            <div class="slot-widget-pill" data-i18n="selectSlotBtn">Pick Slot ▾</div>
           </div>
 
           <form id="registrationForm" novalidate>
-            <div class="sub-section-title">
-              <span data-i18n="secA">Section A: Team & Captain Particulars</span>
-            </div>
+            <div class="sub-divider" data-i18n="secA">Section A: Team & Captain Info</div>
 
             <div class="field">
-              <label for="teamName">1. <span data-i18n="lblTeam">Official Squad / Team Name</span> <span class="req">*</span></label>
+              <label for="teamName"><span data-i18n="lblTeam">Official Squad / Team Name</span> <span class="req">*</span></label>
               <input id="teamName" type="text" placeholder="Enter registered squad name" required>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="whatsappNumber">2. <span data-i18n="lblPhone">Captain WhatsApp No.</span> <span class="req">*</span></label>
-                <input id="whatsappNumber" type="tel" autocomplete="tel"
-                  inputmode="numeric" maxlength="12"
-                  placeholder="10-digit mobile number" required>
+                <label for="whatsappNumber"><span data-i18n="lblPhone">Captain WhatsApp</span> <span class="req">*</span></label>
+                <input id="whatsappNumber" type="tel" autocomplete="tel" inputmode="numeric" maxlength="12" placeholder="10-digit mobile" required>
               </div>
               <div class="field">
-                <label for="captainUid">3. <span data-i18n="lblUid">Captain BGMI UID</span> <span class="opt">(Optional)</span></label>
-                <input id="captainUid" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 5123456789">
+                <label for="captainUid"><span data-i18n="lblUid">Captain BGMI UID</span> <span class="opt">(Opt)</span></label>
+                <input id="captainUid" type="text" inputmode="numeric" maxlength="12" placeholder="5123456789">
               </div>
             </div>
 
-            <div class="sub-section-title">
-              <span data-i18n="secB">Section B: Playing Four & Substitute Roster</span>
-            </div>
+            <div class="sub-divider" data-i18n="secB">Section B: Playing 4 & Substitute</div>
 
             <div class="players">
               <div class="player">
                 <b>P1</b>
-                <input id="player1" type="text" placeholder="Player 1 (Captain/IGL) *" required>
+                <input id="player1" type="text" placeholder="Player 1 (IGL) *" required>
               </div>
               <div class="player">
                 <b>P2</b>
@@ -1971,193 +1972,150 @@ input::placeholder { color: #94a3b8; }
             <div class="sub-player-wrap" id="subPlayerWrap">
               <div class="player">
                 <b>P5</b>
-                <input id="player5" type="text" placeholder="Player 5 (Substitute IGN — Optional)">
+                <input id="player5" type="text" placeholder="Player 5 (Substitute IGN)">
               </div>
             </div>
 
             <div class="login-alert" id="formAlert"></div>
 
-            <div class="info-box">
+            <div class="info-note">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
-              <span><strong>Declaration Note:</strong> Verify all player IGNs and mobile digits carefully. Incorrect entries may lead to disqualification during room verification.</span>
+              <span>Double-check all player IGNs and mobile digits before proceeding to payment.</span>
             </div>
 
             <button class="btn" id="proceedToPayBtn" type="submit">
-              <span data-i18n="saveProceedBtn">SAVE & PROCEED TO FEE CHALLAN</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <span data-i18n="saveProceedBtn">CONTINUE TO PAYMENT</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
             </button>
           </form>
         </section>
 
-        <!-- SCREEN 2 -->
+        <!-- SCREEN 2: UPI PAYMENT CHALLAN (LIVE GOOGLE SHEET QR) -->
         <section class="screen" id="paymentScreen">
-          <p class="section-desc">
-            Complete the tournament registration fee payment using the authorized UPI QR code below and enter the 12-digit UTR / Reference number.
+          <p class="section-hint">
+            Scan the live official UPI QR below (synced with Google Sheet) and enter your 12-digit UTR number.
           </p>
 
-          <div class="payment-card">
-            <h3>OFFICIAL UPI PAYMENT CHALLAN</h3>
-            <p>Supported Apps: PhonePe · Google Pay · Paytm · BHIM UPI</p>
-            <div class="challan-tier-tag" id="challanTierDisplay">🏆 Tier: T1 Pro Scrims (Classic Squad)</div>
-
-            <div class="qr-wrapper" id="qrTapBox" title="Tap for Full Screen QR">
-              <img id="qrImage" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Tournament Payment QR Code">
+          <div class="payment-box">
+            <h3 id="qrSheetTitle">OFFICIAL UPI PAYMENT QR</h3>
+            <p id="qrSheetSub">PhonePe · Google Pay · Paytm · BHIM UPI</p>
+            <div class="challan-tier-tag" id="challanTierDisplay">🏆 Tier: T1 Pro Scrims</div>
+            <br>
+            <div class="qr-upi-pill" id="qrUpiPill" style="display:none;" title="Tap to copy UPI ID">
+              <span id="qrUpiText">UPI: —</span>
+              <span>📋</span>
             </div>
 
-            <div class="qr-action-row">
+            <div class="qr-frame" id="qrTapBox" title="Tap for Full Screen QR">
+              <img id="qrImage" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Payment QR Code">
+            </div>
+
+            <div class="qr-sync-status" id="qrSyncStatus">● Syncing QR from Google Sheet...</div>
+
+            <div class="qr-actions-row">
               <button class="qr-mini-btn" id="openFullQrBtn" type="button">
-                🔍 Full Screen QR
+                🔍 Full-Screen QR
+              </button>
+              <button class="qr-mini-btn" id="refreshQrBtn" type="button">
+                🔄 Refresh QR
               </button>
             </div>
 
-            <div class="qr-instruction">
-              Tap QR code for Full-Screen view, scan via UPI app, and note the 12-digit UTR No.
-            </div>
-
-            <div class="warning">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <div class="warning-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
-              <span><strong>Important:</strong> Both the 12-digit UTR number and payment screenshot are mandatory for instant slot verification.</span>
+              <span><strong>Mandatory:</strong> Keep your payment screenshot ready to attach in WhatsApp chat after submitting.</span>
             </div>
           </div>
 
           <div class="field">
-            <label for="utrNumber">UPI Transaction ID / 12-Digit UTR Number <span class="req">*</span></label>
-            <input id="utrNumber" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR / UPI Ref No. (e.g. 412345678901)" required>
+            <label for="utrNumber">12-Digit UPI UTR / Ref Number <span class="req">*</span></label>
+            <input id="utrNumber" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" required>
           </div>
 
           <label class="payment-check" for="paymentDone">
             <input type="checkbox" id="paymentDone">
             <span>
-              <strong>Self-Declaration of Fee Payment</strong>
-              <small>I hereby declare that I have paid the entry fee via the official QR code above and entered a genuine 12-digit UTR reference number.</small>
+              <strong>Payment Self-Declaration</strong>
+              <small>I confirm that I have paid the fee via the QR above and entered a valid 12-digit UTR number.</small>
             </span>
           </label>
 
           <div class="login-alert" id="paymentAlert"></div>
 
-          <div class="status" id="paymentStatus">
-            Status: Enter 12-digit UTR & tick the declaration checkbox to proceed.
+          <div class="status-pill-bar" id="paymentStatus">
+            Status: Enter 12-digit UTR &amp; tick declaration box.
           </div>
 
           <button class="btn" id="continueBooking" type="button" disabled>
-            PROCEED TO FINAL REVIEW & E-RECEIPT
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            REVIEW &amp; GENERATE E-RECEIPT
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>
           </button>
 
-          <button class="btn btn-back" id="backDetails" type="button">
-            ← Back to Squad Form
-          </button>
+          <button class="btn btn-ghost" id="backDetails" type="button">← Back to Squad Details</button>
         </section>
 
-        <!-- SCREEN 3 -->
+        <!-- SCREEN 3: REVIEW & E-RECEIPT -->
         <section class="screen" id="bookingScreen">
-          <p class="section-desc">
-            Review your official application summary below. Download your Provisional E-Receipt slip and transmit the registration to WhatsApp desk.
+          <p class="section-hint">
+            Download your official E-Receipt PNG and submit your registration dossier to the DJ ESPORTS WhatsApp desk.
           </p>
 
-          <table class="summary-table">
-            <thead>
-              <tr>
-                <th colspan="2">Provisional Application Summary Sheet</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Application No.</td>
-                <td id="summaryAppId" style="color:#0b2c59"></td>
-              </tr>
-              <tr>
-                <td>Verified Booking Code</td>
-                <td id="summaryCode" style="color:#0b2c59"></td>
-              </tr>
-              <tr>
-                <td>Tournament Tier</td>
-                <td id="summaryTier" style="color:#0369a1"></td>
-              </tr>
-              <tr>
-                <td>Preferred Slot</td>
-                <td id="summarySlot" style="color:#ea580c"></td>
-              </tr>
-              <tr>
-                <td>Squad Name</td>
-                <td id="summaryTeam"></td>
-              </tr>
-              <tr>
-                <td>Captain Contact & UID</td>
-                <td id="summaryPhone"></td>
-              </tr>
-              <tr>
-                <td>Player 1 (IGL)</td>
-                <td id="summaryP1"></td>
-              </tr>
-              <tr>
-                <td>Player 2</td>
-                <td id="summaryP2"></td>
-              </tr>
-              <tr>
-                <td>Player 3</td>
-                <td id="summaryP3"></td>
-              </tr>
-              <tr>
-                <td>Player 4</td>
-                <td id="summaryP4"></td>
-              </tr>
-              <tr>
-                <td>Player 5 (Substitute)</td>
-                <td id="summaryP5"></td>
-              </tr>
-              <tr>
-                <td>UPI UTR / Ref No.</td>
-                <td id="summaryUtr" style="color:#137333"></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="summary-list">
+            <div class="summary-row"><span>Application ID</span><span id="summaryAppId" style="color:var(--primary)"></span></div>
+            <div class="summary-row"><span>Booking Code</span><span id="summaryCode"></span></div>
+            <div class="summary-row"><span>Tournament Tier</span><span id="summaryTier" style="color:#0284c7"></span></div>
+            <div class="summary-row"><span>Preferred Slot</span><span id="summarySlot" style="color:#f97316"></span></div>
+            <div class="summary-row"><span>Squad Name</span><span id="summaryTeam"></span></div>
+            <div class="summary-row"><span>Captain Contact</span><span id="summaryPhone"></span></div>
+            <div class="summary-row"><span>Player 1 (IGL)</span><span id="summaryP1"></span></div>
+            <div class="summary-row"><span>Player 2</span><span id="summaryP2"></span></div>
+            <div class="summary-row"><span>Player 3</span><span id="summaryP3"></span></div>
+            <div class="summary-row"><span>Player 4</span><span id="summaryP4"></span></div>
+            <div class="summary-row"><span>Player 5 (Sub)</span><span id="summaryP5"></span></div>
+            <div class="summary-row"><span>12-Digit UTR</span><span id="summaryUtr" style="color:#10b981"></span></div>
+          </div>
 
           <button class="btn btn-saffron" id="downloadReceiptBtn" type="button" style="margin-bottom:10px;">
             ⬇ DOWNLOAD OFFICIAL E-RECEIPT (PNG)
           </button>
 
           <button class="btn btn-green" id="sendWhatsApp" type="button">
-            SUBMIT BOOKING ON WHATSAPP
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            SUBMIT ON WHATSAPP DESK
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </button>
 
-          <button class="btn btn-back" id="backPayment" type="button">
-            ← Back to Payment Step
-          </button>
+          <button class="btn btn-ghost" id="backPayment" type="button">← Back to Payment</button>
         </section>
 
       </div>
-    </main>
 
-    <!-- LIVE SLOT REGISTRY SCREEN -->
-    <section class="card screen" id="slotsScreen">
-      <div class="card-banner">
-        <h2>Official Slot Allotment Register</h2>
-        <span class="form-code" id="slotCount">Loading...</span>
-      </div>
+      <!-- LIVE SLOT REGISTRY SCREEN -->
+      <section class="app-card screen" id="slotsScreen">
+        <div class="card-header-row">
+          <div class="card-title">📊 Live Slot Register</div>
+          <span class="tag-pill" id="slotCount">Syncing...</span>
+        </div>
 
-      <div class="card-body">
-        <p class="section-desc">
-          Live directory of allotted, pending, and vacant tournament slots. <strong>Tap any VACANT row</strong> to select that slot for your squad.
+        <p class="section-hint">
+          Tap any green <strong>VACANT</strong> slot row below to select it directly for your squad.
         </p>
 
         <div class="slot-filter-bar">
-          <input type="text" id="slotSearchInput" placeholder="Search team name or slot number...">
+          <input type="text" id="slotSearchInput" placeholder="Search squad or slot...">
           <select id="slotStatusFilter">
             <option value="all">All (25)</option>
-            <option value="vacant">Vacant Only</option>
-            <option value="booked">Allotted / Pending</option>
+            <option value="vacant">Vacant</option>
+            <option value="booked">Filled</option>
           </select>
         </div>
 
@@ -2165,8 +2123,8 @@ input::placeholder { color: #94a3b8; }
           <table class="slot-table">
             <thead>
               <tr>
-                <th>Slot No.</th>
-                <th>Allotted Squad Name</th>
+                <th>Slot</th>
+                <th>Squad Name</th>
                 <th style="text-align:right">Status</th>
               </tr>
             </thead>
@@ -2174,140 +2132,143 @@ input::placeholder { color: #94a3b8; }
           </table>
         </div>
 
-        <div class="slot-message" id="slotMessage">Fetching official records...</div>
+        <div class="slot-message" id="slotMessage">Fetching live register...</div>
 
-        <button class="btn" id="refreshSlots" type="button" style="margin-top:14px">
-          <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <button class="btn" id="refreshSlots" type="button" style="margin-top:12px;">
+          <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
-          <span id="refreshBtnText">REFRESH REGISTER</span>
+          <span id="refreshBtnText">SYNC LIVE SLOTS</span>
         </button>
-        <button class="btn btn-back" id="backFromSlots" type="button">← Return to Registration Form</button>
-      </div>
-    </section>
+        <button class="btn btn-ghost" id="backFromSlots" type="button">← Back to Form</button>
+      </section>
 
-  </div>
-</div>
-
-<footer class="gov-footer">
-  <!-- FEATURE #49: CAPTAIN CONTACT CARD IN FOOTER -->
-  <div class="desk-contact-strip">
-    <div class="desk-contact-info">
-      <strong>📞 DJ ESPORTS — OFFICIAL CAPTAIN HELPDESK</strong>
-      <span>Instant support for Booking Codes, Payment UTR &amp; Slot Allotment</span>
     </div>
-    <div class="desk-contact-btns">
-      <a class="desk-action-link desk-wa" href="https://api.whatsapp.com/send?phone=919034165729&text=Hello%20DJ%20ESPORTS%20Desk%2C%20I%20need%20help%20regarding%20tournament%20slot%20registration." target="_blank" rel="noopener noreferrer">
-        💬 WhatsApp Desk
-      </a>
-      <a class="desk-action-link desk-call" href="tel:+919034165729">
-        📲 Call Admin
-      </a>
-    </div>
-  </div>
 
-  <strong>DJ ESPORTS — TOURNAMENT MANAGEMENT DESK</strong><br>
-  Official Online Slot Booking & Verification Portal · All Rights Reserved
-</footer>
+  </main>
 
-<!-- FEATURE #49: CAPTAIN CONTACT MODAL -->
-<div class="modal-overlay" id="contactModal">
-  <div class="modal" style="border-top-color:#0b2c59;">
-    <div class="modal-icon" style="background:#e8eff8;border-color:#93c5fd;color:#0b2c59;">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  <!-- NATIVE APP BOTTOM NAVIGATION BAR (5 TABS) -->
+  <nav class="app-bottom-nav" id="appBottomNav" aria-label="App Navigation">
+    <button class="nav-tab active" id="navHomeBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
       </svg>
-    </div>
-    <h2>Captain Helpdesk &amp; Admin Contact</h2>
-    <p>
-      Need a Booking Code, slot change, or payment verification support? Connect directly with the <strong>DJ ESPORTS Tournament Desk</strong> in one tap:
-    </p>
-    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;padding:10px;margin-bottom:14px;font-size:12px;">
-      <div style="font-weight:800;color:#0b2c59;">Official Desk Hotline</div>
-      <div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:2px;">+91 90341 65729</div>
-      <div style="font-size:10.5px;color:#64748b;margin-top:2px;">Support Hours: 10:00 AM – 11:30 PM IST</div>
-    </div>
-    <a class="btn btn-green" href="https://api.whatsapp.com/send?phone=919034165729&text=Hello%20DJ%20ESPORTS%20Desk%2C%20I%20need%20assistance%20with%20slot%20registration." target="_blank" rel="noopener noreferrer">
-      💬 ONE-TAP WHATSAPP CHAT
+      <span data-i18n="navPortal">Portal</span>
+    </button>
+
+    <button class="nav-tab" id="openSlots" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span id="openSlotsLabel" data-i18n="navSlots">Slots</span>
+    </button>
+
+    <button class="nav-tab" id="openTrackBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <span data-i18n="navTrack">Track</span>
+    </button>
+
+    <button class="nav-tab" id="openMoreMenuBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span data-i18n="navDesk">Rules</span>
+    </button>
+
+    <button class="nav-tab" id="navSettingsBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span data-i18n="navSettings">Settings</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- BOTTOM SHEET: DESK SUPPORT & RULEBOOK HUB -->
+<div class="modal-overlay" id="moreMenuModal">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <h2>DJ ESPORTS — Official Desk &amp; Info</h2>
+    <p>Quick access to tournament rules, points table, and 24/7 captain support.</p>
+
+    <button class="btn" id="openRulesBtn" type="button" style="margin-bottom:10px;">
+      📜 OFFICIAL RULEBOOK &amp; POINTS TABLE
+    </button>
+
+    <a class="btn btn-green" href="https://api.whatsapp.com/send?phone=919034165729&text=Hello%20DJ%20ESPORTS%20Desk%2C%20I%20need%20help%20regarding%20tournament%20slot%20registration." target="_blank" rel="noopener noreferrer" style="margin-bottom:10px;">
+      💬 WHATSAPP TOURNAMENT DESK
     </a>
-    <a class="btn" href="tel:+919034165729" style="margin-top:8px;">
-      📞 CALL TOURNAMENT ADMIN
+
+    <a class="btn btn-ghost" href="tel:+919034165729" style="margin-top:0;">
+      📞 CALL ADMIN (+91 90341 65729)
     </a>
-    <button class="btn btn-back" id="closeContactModalBtn" type="button">Close Window</button>
+
+    <button class="btn btn-ghost" id="closeMoreMenuBtn" type="button">Close</button>
   </div>
 </div>
 
-<!-- SLOT SELECTION LIST MODAL -->
+<!-- BOTTOM SHEET: SLOT PICKER LIST -->
 <div class="modal-overlay" id="slotPickerModal">
-  <div class="modal picker-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #cbd5e1;padding-bottom:8px;">
-      <h2 style="margin:0;font-size:15px;">🎯 SELECT TOURNAMENT SLOT</h2>
-      <span class="form-code" id="pickerModalCount">25 Slots</span>
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="card-header-row" style="margin-bottom:6px;">
+      <h2 style="margin:0;">🎯 Select Tournament Slot</h2>
+      <span class="tag-pill" id="pickerModalCount">25 Slots</span>
     </div>
-    <p style="margin-bottom:8px;font-size:11.5px;">
-      Tap any <strong>VACANT</strong> slot below to select it for your squad, or choose Auto-Allot:
+    <p style="margin-bottom:8px;">
+      Tap any <strong>VACANT</strong> slot below to lock your preference, or keep Auto-Allot:
     </p>
     <div class="picker-list-wrap" id="slotPickerList"></div>
-    <button class="btn btn-back" id="closeSlotPickerBtn" type="button" style="margin-top:0;">CLOSE LIST</button>
+    <button class="btn btn-ghost" id="closeSlotPickerBtn" type="button" style="margin-top:0;">Close Slot List</button>
   </div>
 </div>
 
-<!-- FULL-SCREEN QR CODE VIEWER -->
+<!-- FULL-SCREEN QR VIEWER -->
 <div class="qr-fullscreen-overlay" id="qrFullModal">
-  <div class="qr-fs-topbar">
-    <span class="qr-fs-title">DJ ESPORTS • OFFICIAL PAYMENT QR</span>
-  </div>
-
+  <div class="qr-fs-topbar">DJ ESPORTS • OFFICIAL PAYMENT QR</div>
   <div class="qr-fs-center">
     <div class="qr-fs-card">
-      <img src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Full Screen UPI Payment QR">
+      <img id="qrFullImage" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Full Screen UPI Payment QR">
     </div>
-    <div class="qr-fs-caption">Scan QR via PhonePe / GPay / Paytm</div>
+    <div class="qr-fs-caption" id="qrFsCaption">Scan via PhonePe / GPay / Paytm</div>
   </div>
-
   <div class="qr-fs-bottombar">
-    <button class="btn" id="qrBackBottomBtn" type="button" style="background:#ffffff;color:#0b2c59;border-color:#ffffff;">
-      ← BACK TO PAYMENT SCREEN
-    </button>
+    <button class="btn" id="qrBackBottomBtn" type="button">← BACK TO PAYMENT</button>
   </div>
 </div>
 
-<!-- WHATSAPP CONFIRMATION MODAL -->
+<!-- BOTTOM SHEET: WHATSAPP DISPATCH -->
 <div class="modal-overlay" id="successModal">
-  <div class="modal">
-    <div class="modal-icon">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-    </div>
-    <h2>Application Ready for Dispatch</h2>
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <h2>✅ Application Ready to Send</h2>
     <p>
-      Your registration dossier & E-Receipt are ready. Tap below to open the official WhatsApp desk.
-      <br><br>
-      <strong>Mandatory:</strong> Attach your UPI payment screenshot or downloaded E-Receipt in the chat before sending.
+      Your squad details &amp; E-Receipt are ready. Open WhatsApp Desk below and <strong>attach your UPI payment screenshot</strong> before sending.
     </p>
     <a class="btn btn-green" id="openWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
-      PROCEED TO WHATSAPP →
+      OPEN WHATSAPP &amp; SEND →
     </a>
-    <button class="btn btn-saffron" id="modalReceiptBtn" type="button" style="margin-top:8px;">
-      ⬇ Download Official E-Receipt Slip
+    <button class="btn btn-saffron" id="modalReceiptBtn" type="button" style="margin-top:10px;">
+      ⬇ Download Official E-Receipt (PNG)
     </button>
-    <button class="btn btn-back" id="copyMsgBtn" type="button">
-      Copy Registration Message
+    <button class="btn btn-ghost" id="copyMsgBtn" type="button">
+      Copy Formatted Message
     </button>
     <div class="copy-status" id="copyStatus"></div>
-    <button class="btn btn-back" id="closeModal" type="button" style="margin-top:4px;">
-      Close Window
-    </button>
+    <button class="btn btn-ghost" id="closeModal" type="button" style="margin-top:6px;">Close</button>
   </div>
 </div>
 
-<!-- OFFICIAL RULEBOOK, SCHEDULE & POINTS TABLE MODAL -->
+<!-- BOTTOM SHEET: RULEBOOK & POINTS TABLE -->
 <div class="modal-overlay" id="rulesModal">
-  <div class="modal rules-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #cbd5e1;padding-bottom:8px;">
-      <h2 style="margin:0;font-size:15px;">📜 OFFICIAL GAZETTE: RULES & SCHEDULE</h2>
-      <span class="form-code">CIRCULAR-2026</span>
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="card-header-row" style="margin-bottom:8px;">
+      <h2 style="margin:0;">📜 Rules &amp; Points Table</h2>
+      <span class="tag-pill">CIRCULAR-2026</span>
     </div>
 
     <table class="pts-grid">
@@ -2319,40 +2280,40 @@ input::placeholder { color: #94a3b8; }
         </tr>
       </thead>
       <tbody>
-        <tr><td>Match 01</td><td>Erangel (Squad)</td><td>15 Mins Before Start</td></tr>
-        <tr><td>Match 02</td><td>Miramar (Squad)</td><td>10 Mins After Match 1</td></tr>
-        <tr><td>Match 03</td><td>Sanhok / Erangel</td><td>10 Mins After Match 2</td></tr>
+        <tr><td>Match 01</td><td>Erangel (Squad)</td><td>15 Mins Before</td></tr>
+        <tr><td>Match 02</td><td>Miramar (Squad)</td><td>10 Mins After M1</td></tr>
+        <tr><td>Match 03</td><td>Sanhok / Erangel</td><td>10 Mins After M2</td></tr>
       </tbody>
     </table>
 
     <ul class="rules-list">
-      <li><strong>Room ID & Password:</strong> Shared 15 minutes before match start time to verified captains.</li>
-      <li><strong>Slot Discipline:</strong> Squads must sit strictly in their allotted slot number (Slot 1 to 25). Sitting in another squad's slot leads to direct kick.</li>
-      <li><strong>Fair Play Policy:</strong> Emulators, iPads (if restricted), hacks, or teaming will result in immediate permanent ban without refund.</li>
-      <li><strong>Proof Requirement:</strong> All 4 players must record or take end-screen screenshots for dispute verification.</li>
+      <li><strong>ID &amp; Password:</strong> Shared 15 minutes before match start to verified captains.</li>
+      <li><strong>Slot Discipline:</strong> Sit strictly in your allotted slot (1–25). Wrong slot = direct kick.</li>
+      <li><strong>Fair Play:</strong> Emulators, hacks, or teaming result in permanent ban without refund.</li>
+      <li><strong>POV / Proof:</strong> End-screen screenshots are mandatory for dispute resolution.</li>
     </ul>
 
     <table class="pts-grid">
       <thead>
         <tr>
-          <th>Placement Rank</th>
-          <th>Points</th>
+          <th>Rank</th>
+          <th>Placement</th>
           <th>Finish Bonus</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>#1 (WWCD)</td><td>10 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#2 Place</td><td>6 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#3 Place</td><td>5 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#4 Place</td><td>4 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#5 Place</td><td>3 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#6 Place</td><td>2 Pts</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#7 – #8 Place</td><td>1 Pt</td><td>1 Finish = 1 Point</td></tr>
-        <tr><td>#9 – #25 Place</td><td>0 Pts</td><td>1 Finish = 1 Point</td></tr>
+        <tr><td>#1 (WWCD)</td><td>10 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#2 Place</td><td>6 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#3 Place</td><td>5 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#4 Place</td><td>4 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#5 Place</td><td>3 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#6 Place</td><td>2 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#7 – #8</td><td>1 Pt</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#9 – #25</td><td>0 Pts</td><td>1 Finish = 1 Pt</td></tr>
       </tbody>
     </table>
 
-    <button class="btn" id="closeRulesBtn" type="button">ACKNOWLEDGE & CLOSE</button>
+    <button class="btn" id="closeRulesBtn" type="button">GOT IT</button>
   </div>
 </div>
 
@@ -2360,91 +2321,122 @@ input::placeholder { color: #94a3b8; }
 const ADMIN_WHATSAPP = "919034165729";
 const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1kLeQRiNJh1mOtOEUwmZpTzst-7o4OTqmITFf5GtEsVg/export?format=csv";
 const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1yU_X1vsQuCpJ0RMzw9V6PU83NGSzobf1yg_qE3Im6K8/export?format=csv";
+const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1gnIBWo70d4KsviyLGTc6CS7xlErI1QsBOa1vxmo14gk/export?format=csv";
+const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 
 let verifiedBookingCode = "";
 let generatedWhatsappMessage = "";
 let lastFormScreen = "details";
 let isFetchingSlots = false;
+let isFetchingQr = false;
 let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
 let allottedTeamNamesSet = new Set();
+let autoSyncIntervalId = null;
+let toastTimeoutId = null;
+
 let applicationId = sessionStorage.getItem("dj_app_id") || ("DJE-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
 sessionStorage.setItem("dj_app_id", applicationId);
 
 let cachedSlotItems = [];
-let currentLang = sessionStorage.getItem("dj_lang") || "en";
+let currentLang = localStorage.getItem("dj_lang") || "en";
+
+// APP SETTINGS STATE
+const DEFAULT_SETTINGS = {
+  theme: "dark",
+  compactMode: false,
+  reducedMotion: false,
+  autoSync: false,
+  soundHaptics: true,
+  rememberCode: true,
+  defaultTier: "T1 Pro Scrims (Classic Squad)"
+};
+
+let appSettings = { ...DEFAULT_SETTINGS };
+try {
+  const savedSettingsRaw = localStorage.getItem("dj_app_settings");
+  if (savedSettingsRaw) {
+    appSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettingsRaw) };
+  }
+} catch (e) {}
 
 // LANGUAGE DICTIONARY (ENGLISH / HINDI)
 const i18nDict = {
   en: {
-    langBtn: "🌐 हिंदी / EN",
-    portalTag: "OFFICIAL TOURNAMENT PORTAL",
-    trackBtn: "TRACK STATUS",
-    contactBtn: "DESK CONTACT",
-    rulesBtn: "RULES",
-    authoritySub: "ESPORTS TOURNAMENT AUTHORITY",
-    portalDesc: "Online Squad Slot Allocation & Verification System",
-    authGateTitle: "Applicant Authentication Gate",
-    restrictedTitle: "Restricted Tournament Access",
-    restrictedDesc: "Enter the official <strong>Booking Code</strong> issued by DJ ESPORTS desk to unlock the squad registration form.",
+    langBtn: "🌐 हिंदी",
+    portalDesc: "Official Squad Slot App",
+    restrictedTitle: "Squad Registration Gate",
+    restrictedDesc: "Enter the official <strong>Booking Code</strong> issued by DJ ESPORTS desk to unlock your squad slot form.",
     bookingCodeLabel: "Official Booking Code",
-    verifyBtn: "VERIFY CODE & ACCESS PORTAL",
-    step1: "Squad Form",
-    step2: "Fee Challan",
-    step3: "E-Receipt",
-    formDesc: "Fields marked with (<span style=\"color:#dc2626;font-weight:700\">*</span>) are mandatory. Select your tournament tier and preferred slot below.",
-    slotPickerLabel: "Preferred Tournament Slot",
-    slotPickerSub: "Tap here to open live slot list & select a vacant slot",
-    selectSlotBtn: "Select Slot",
-    secA: "Section A: Team & Captain Particulars",
+    verifyBtn: "UNLOCK REGISTRATION APP",
+    slotPickerLabel: "Preferred Slot",
+    slotPickerSub: "Tap to pick a vacant slot from live list",
+    selectSlotBtn: "Pick Slot ▾",
+    secA: "Section A: Team & Captain Info",
     lblTeam: "Official Squad / Team Name",
-    lblPhone: "Captain WhatsApp No.",
+    lblPhone: "Captain WhatsApp",
     lblUid: "Captain BGMI UID",
-    secB: "Section B: Playing Four & Substitute Roster",
-    saveProceedBtn: "SAVE & PROCEED TO FEE CHALLAN"
+    secB: "Section B: Playing 4 & Substitute",
+    saveProceedBtn: "CONTINUE TO PAYMENT",
+    navPortal: "Portal",
+    navSlots: "Slots",
+    navTrack: "Track",
+    navDesk: "Rules",
+    navSettings: "Settings",
+    settingsTitle: "⚙️ App Settings & Features",
+    settingsDesc: "Customize app theme, live sync preferences, sound feedback, and manage saved squad profiles."
   },
   hi: {
-    langBtn: "🌐 English / हिं",
-    portalTag: "आधिकारिक टूर्नामेंट पोर्टल",
-    trackBtn: "स्टेटस ट्रैक करें",
-    contactBtn: "संपर्क करें",
-    rulesBtn: "नियम",
-    authoritySub: "ई-स्पोर्ट्स टूर्नामेंट प्राधिकरण",
-    portalDesc: "ऑनलाइन स्क्वाड स्लॉट आवंटन और सत्यापन प्रणाली",
-    authGateTitle: "आवेदक प्रमाणीकरण द्वार",
-    restrictedTitle: "प्रतिबंधित टूर्नामेंट प्रवेश",
-    restrictedDesc: "स्क्वाड पंजीकरण फॉर्म खोलने के लिए DJ ESPORTS द्वारा जारी आधिकारिक <strong>बुकिंग कोड</strong> दर्ज करें।",
+    langBtn: "🌐 EN",
+    portalDesc: "आधिकारिक स्क्वाड स्लॉट ऐप",
+    restrictedTitle: "स्क्वाड पंजीकरण द्वार",
+    restrictedDesc: "स्क्वाड फॉर्म खोलने के लिए DJ ESPORTS द्वारा जारी आधिकारिक <strong>बुकिंग कोड</strong> दर्ज करें।",
     bookingCodeLabel: "आधिकारिक बुकिंग कोड",
-    verifyBtn: "कोड सत्यापित करें और पोर्टल खोलें",
-    step1: "स्क्वाड फॉर्म",
-    step2: "फीस चालान",
-    step3: "ई-रसीद",
-    formDesc: "(<span style=\"color:#dc2626;font-weight:700\">*</span>) वाले सभी कॉलम अनिवार्य हैं। नीचे अपनी टूर्नामेंट श्रेणी और पसंदीदा स्लॉट चुनें।",
-    slotPickerLabel: "पसंदीदा टूर्नामेंट स्लॉट",
-    slotPickerSub: "लाइव स्लॉट लिस्ट खोलने और खाली स्लॉट चुनने के लिए यहाँ टैप करें",
-    selectSlotBtn: "स्लॉट चुनें",
+    verifyBtn: "ऐप अनलॉक करें",
+    slotPickerLabel: "पसंदीदा स्लॉट",
+    slotPickerSub: "लाइव लिस्ट से खाली स्लॉट चुनने के लिए टैप करें",
+    selectSlotBtn: "स्लॉट चुनें ▾",
     secA: "भाग A: टीम और कप्तान का विवरण",
     lblTeam: "आधिकारिक स्क्वाड / टीम का नाम",
-    lblPhone: "कप्तान व्हाट्सएप नंबर",
+    lblPhone: "कप्तान व्हाट्सएप",
     lblUid: "कप्तान BGMI UID",
     secB: "भाग B: मुख्य 4 खिलाड़ी और सब्स्टीट्यूट",
-    saveProceedBtn: "विवरण सहेजें और भुगतान पर आगे बढ़ें"
+    saveProceedBtn: "भुगतान पर आगे बढ़ें",
+    navPortal: "पोर्टल",
+    navSlots: "स्लॉट्स",
+    navTrack: "ट्रैक",
+    navDesk: "नियम",
+    navSettings: "सेटिंग्स",
+    settingsTitle: "⚙️ ऐप सेटिंग्स और नए फीचर्स",
+    settingsDesc: "ऐप की थीम, लाइव सिंक, साउंड फीडबैक और सेव किए गए स्क्वाड डेटा को कस्टमाइज़ करें।"
   }
 };
 
 // DOM ELEMENTS
+const appToast = document.getElementById("appToast");
+const appToastIcon = document.getElementById("appToastIcon");
+const appToastText = document.getElementById("appToastText");
+
+const appContent = document.getElementById("appContent");
+const appBottomNav = document.getElementById("appBottomNav");
 const loginCard = document.getElementById("loginCard");
 const portalWrapper = document.getElementById("portalWrapper");
 const trackStatusCard = document.getElementById("trackStatusCard");
+const settingsCard = document.getElementById("settingsCard");
+
 const loginForm = document.getElementById("loginForm");
 const bookingCodeInput = document.getElementById("bookingCodeInput");
 const loginAlert = document.getElementById("loginAlert");
 const formAlert = document.getElementById("formAlert");
 const paymentAlert = document.getElementById("paymentAlert");
 const verifyLoginBtn = document.getElementById("verifyLoginBtn");
+
+const navHomeBtn = document.getElementById("navHomeBtn");
 const openSlotsBtn = document.getElementById("openSlots");
-const openSlotsLabel = document.getElementById("openSlotsLabel");
+const openTrackBtn = document.getElementById("openTrackBtn");
+const navSettingsBtn = document.getElementById("navSettingsBtn");
 const logoutBtn = document.getElementById("logoutBtn");
+
 const noticeText = document.getElementById("noticeText");
 const activeCodeBadge = document.getElementById("activeCodeBadge");
 const openSlotPickerBtn = document.getElementById("openSlotPickerBtn");
@@ -2460,13 +2452,22 @@ const tierModeTag = document.getElementById("tierModeTag");
 const tierMetaNote = document.getElementById("tierMetaNote");
 const challanTierDisplay = document.getElementById("challanTierDisplay");
 
+const qrImage = document.getElementById("qrImage");
+const qrFullImage = document.getElementById("qrFullImage");
+const qrSyncStatus = document.getElementById("qrSyncStatus");
+const qrUpiPill = document.getElementById("qrUpiPill");
+const qrUpiText = document.getElementById("qrUpiText");
+const qrSheetTitle = document.getElementById("qrSheetTitle");
+const qrSheetSub = document.getElementById("qrSheetSub");
+const qrFsCaption = document.getElementById("qrFsCaption");
+const refreshQrBtn = document.getElementById("refreshQrBtn");
+
 const form = document.getElementById("registrationForm");
 const utrInput = document.getElementById("utrNumber");
 const paymentCheckbox = document.getElementById("paymentDone");
 const continueBooking = document.getElementById("continueBooking");
 const paymentStatus = document.getElementById("paymentStatus");
 const bannerTitle = document.getElementById("bannerTitle");
-const stepperBox = document.getElementById("stepperBox");
 const mainFormCard = document.getElementById("mainFormCard");
 
 const toggleSubBtn = document.getElementById("toggleSubBtn");
@@ -2479,17 +2480,6 @@ const screens = {
   booking: document.getElementById("bookingScreen"),
   slots: document.getElementById("slotsScreen")
 };
-
-const steps = [
-  document.getElementById("step1"),
-  document.getElementById("step2"),
-  document.getElementById("step3")
-];
-
-const lines = [
-  document.getElementById("line1"),
-  document.getElementById("line2")
-];
 
 const slotList = document.getElementById("slotList");
 const slotCount = document.getElementById("slotCount");
@@ -2510,11 +2500,10 @@ const copyMsgBtn = document.getElementById("copyMsgBtn");
 const copyStatus = document.getElementById("copyStatus");
 const successModal = document.getElementById("successModal");
 const rulesModal = document.getElementById("rulesModal");
-const contactModal = document.getElementById("contactModal");
+const moreMenuModal = document.getElementById("moreMenuModal");
 const qrFullModal = document.getElementById("qrFullModal");
 const langToggleBtn = document.getElementById("langToggleBtn");
 
-const openTrackBtn = document.getElementById("openTrackBtn");
 const trackQueryInput = document.getElementById("trackQueryInput");
 const runTrackSearchBtn = document.getElementById("runTrackSearchBtn");
 const trackResultBox = document.getElementById("trackResultBox");
@@ -2522,19 +2511,324 @@ const trackResTitle = document.getElementById("trackResTitle");
 const trackResBadge = document.getElementById("trackResBadge");
 const trackResMeta = document.getElementById("trackResMeta");
 
+// SETTINGS CONTROLS
+const themeSelectorGroup = document.getElementById("themeSelectorGroup");
+const optCompactMode = document.getElementById("optCompactMode");
+const optReducedMotion = document.getElementById("optReducedMotion");
+const optAutoSync = document.getElementById("optAutoSync");
+const optSoundHaptics = document.getElementById("optSoundHaptics");
+const optRememberCode = document.getElementById("optRememberCode");
+const optDefaultTier = document.getElementById("optDefaultTier");
+const settingsAppIdLabel = document.getElementById("settingsAppIdLabel");
+
 appIdBadge.textContent = applicationId;
+settingsAppIdLabel.textContent = applicationId;
+
+// INTERACTIVE SOUND & HAPTICS ENGINE
+let audioCtx = null;
+function playFeedback(type = "tap") {
+  if (!appSettings.soundHaptics) return;
+  try {
+    if (navigator.vibrate) {
+      navigator.vibrate(type === "success" ? [18, 30, 18] : type === "error" ? [40, 30, 40] : 10);
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    const now = audioCtx.currentTime;
+    if (type === "success") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else if (type === "error") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.14);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(640, now);
+      gain.gain.setValueAtTime(0.035, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+  } catch (e) {}
+}
+
+// NON-BLOCKING TOAST NOTIFICATION
+function showToast(msg, variant = "info", icon = "✓") {
+  clearTimeout(toastTimeoutId);
+  appToast.className = "app-toast " + variant;
+  appToastIcon.textContent = icon;
+  appToastText.textContent = msg;
+  requestAnimationFrame(() => appToast.classList.add("show"));
+  toastTimeoutId = setTimeout(() => {
+    appToast.classList.remove("show");
+  }, 2600);
+}
+
+// SAFE CLIPBOARD COPY HELPER
+function copyTextSafe(text, onSuccess) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    if (onSuccess) onSuccess();
+  } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+// APPLY & PERSIST SETTINGS
+function saveAppSettings() {
+  try {
+    localStorage.setItem("dj_app_settings", JSON.stringify(appSettings));
+  } catch (e) {}
+}
+
+function manageAutoSyncTimer() {
+  if (autoSyncIntervalId) {
+    clearInterval(autoSyncIntervalId);
+    autoSyncIntervalId = null;
+  }
+  if (appSettings.autoSync && verifiedBookingCode) {
+    autoSyncIntervalId = setInterval(() => {
+      if (!isFetchingSlots) loadSlots(true);
+    }, 30000);
+  }
+}
+
+function applyAppSettings() {
+  document.documentElement.setAttribute("data-theme", appSettings.theme || "dark");
+  document.documentElement.setAttribute("data-compact", appSettings.compactMode ? "true" : "false");
+  document.documentElement.setAttribute("data-motion", appSettings.reducedMotion ? "reduced" : "normal");
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", appSettings.theme === "light" ? "#ffffff" : appSettings.theme === "cyber" ? "#090314" : "#090d16");
+  }
+
+  themeSelectorGroup.querySelectorAll(".theme-choice").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-theme-val") === appSettings.theme);
+  });
+
+  optCompactMode.checked = Boolean(appSettings.compactMode);
+  optReducedMotion.checked = Boolean(appSettings.reducedMotion);
+  optAutoSync.checked = Boolean(appSettings.autoSync);
+  optSoundHaptics.checked = Boolean(appSettings.soundHaptics);
+  optRememberCode.checked = Boolean(appSettings.rememberCode);
+  if (appSettings.defaultTier) {
+    optDefaultTier.value = appSettings.defaultTier;
+  }
+
+  manageAutoSyncTimer();
+}
+
+// SETTINGS EVENT LISTENERS
+themeSelectorGroup.querySelectorAll(".theme-choice").forEach(btn => {
+  btn.addEventListener("click", () => {
+    appSettings.theme = btn.getAttribute("data-theme-val");
+    saveAppSettings();
+    applyAppSettings();
+    playFeedback("tap");
+    showToast(`Theme changed to ${btn.textContent.trim()}`, "success", "🎨");
+  });
+});
+
+optCompactMode.addEventListener("change", () => {
+  appSettings.compactMode = optCompactMode.checked;
+  saveAppSettings();
+  applyAppSettings();
+  playFeedback("tap");
+});
+
+optReducedMotion.addEventListener("change", () => {
+  appSettings.reducedMotion = optReducedMotion.checked;
+  saveAppSettings();
+  applyAppSettings();
+  playFeedback("tap");
+});
+
+optAutoSync.addEventListener("change", () => {
+  appSettings.autoSync = optAutoSync.checked;
+  saveAppSettings();
+  applyAppSettings();
+  playFeedback("tap");
+  showToast(appSettings.autoSync ? "Auto-Sync enabled (every 30s)" : "Auto-Sync turned off", "info", "⚡");
+});
+
+optSoundHaptics.addEventListener("change", () => {
+  appSettings.soundHaptics = optSoundHaptics.checked;
+  saveAppSettings();
+  if (appSettings.soundHaptics) playFeedback("success");
+});
+
+optRememberCode.addEventListener("change", () => {
+  appSettings.rememberCode = optRememberCode.checked;
+  saveAppSettings();
+  if (!appSettings.rememberCode) {
+    localStorage.removeItem("dj_saved_code_persist");
+  } else if (verifiedBookingCode) {
+    localStorage.setItem("dj_saved_code_persist", verifiedBookingCode);
+  }
+  playFeedback("tap");
+});
+
+optDefaultTier.addEventListener("change", () => {
+  appSettings.defaultTier = optDefaultTier.value;
+  saveAppSettings();
+  tournamentTierSelect.value = appSettings.defaultTier;
+  syncTierUI();
+  playFeedback("tap");
+  showToast("Default tournament tier updated", "success", "🏆");
+});
+
+// SETTINGS QUICK ACTION TOOLS
+document.getElementById("settingsCopyRosterBtn").addEventListener("click", () => {
+  const d = getDetails();
+  if (!d.team && !d.players[0]) {
+    playFeedback("error");
+    showToast("No squad roster filled yet to copy!", "warn", "⚠️");
+    return;
+  }
+  const rosterTxt = `DJ ESPORTS SQUAD ROSTER\nTeam: ${d.team || "N/A"}\nTier: ${d.tier}\nP1 (IGL): ${d.players[0] || "-"}\nP2: ${d.players[1] || "-"}\nP3: ${d.players[2] || "-"}\nP4: ${d.players[3] || "-"}\nP5 (Sub): ${d.players[4]}`;
+  copyTextSafe(rosterTxt, () => {
+    playFeedback("success");
+    showToast("Squad roster copied to clipboard!", "success", "📋");
+  });
+});
+
+document.getElementById("settingsForceSyncBtn").addEventListener("click", async () => {
+  playFeedback("tap");
+  showToast("Force syncing Slots & Payment QR...", "info", "🔄");
+  await Promise.all([loadSlots(true), loadPaymentQrFromSheet()]);
+  playFeedback("success");
+  showToast("Live Slots & QR synced!", "success", "✓");
+});
+
+document.getElementById("settingsClearDraftBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("dj_form_draft");
+  preferredSlotNumber = null;
+  draftFieldIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = "";
+      el.classList.remove("input-error");
+    }
+  });
+  subPlayerWrap.classList.remove("active");
+  toggleSubBtn.textContent = "+ Add 5th Substitute Player (P5 — Optional)";
+  paymentCheckbox.checked = false;
+  updatePaymentButtonState();
+  updateSelectedSlotUI();
+  playFeedback("success");
+  showToast("Current form draft cleared!", "success", "🧹");
+});
+
+document.getElementById("settingsResetAllBtn").addEventListener("click", () => {
+  localStorage.removeItem("dj_app_settings");
+  localStorage.removeItem("dj_last_submission");
+  localStorage.removeItem("dj_saved_code_persist");
+  localStorage.removeItem("dj_lang");
+  sessionStorage.clear();
+  appSettings = { ...DEFAULT_SETTINGS };
+  applyAppSettings();
+  applyLanguage("en");
+  checkSavedReceiptRecovery();
+  playFeedback("success");
+  showToast("App settings & cache reset to default!", "warn", "⚠️");
+  lockPortal();
+});
+
+function closeAllOverlays() {
+  slotPickerModal.classList.remove("active");
+  successModal.classList.remove("active");
+  rulesModal.classList.remove("active");
+  moreMenuModal.classList.remove("active");
+  qrFullModal.classList.remove("active");
+  document.body.classList.remove("modal-open");
+}
+
+function setBottomNavActive(tabId) {
+  [navHomeBtn, openSlotsBtn, openTrackBtn, navSettingsBtn].forEach(btn => {
+    if (btn) btn.classList.remove("active");
+  });
+  if (tabId && document.getElementById(tabId)) {
+    document.getElementById(tabId).classList.add("active");
+  }
+}
 
 function syncBodyScrollLock() {
   const anyOverlayOpen =
     slotPickerModal.classList.contains("active") ||
     successModal.classList.contains("active") ||
     rulesModal.classList.contains("active") ||
-    contactModal.classList.contains("active") ||
+    moreMenuModal.classList.contains("active") ||
     qrFullModal.classList.contains("active");
   document.body.classList.toggle("modal-open", anyOverlayOpen);
 }
 
-// FETCH WITH TIMEOUT + RETRY HELPER
+// OPEN / CLOSE SETTINGS VIEW
+function openSettingsView() {
+  closeAllOverlays();
+  settingsCard.style.display = "block";
+  trackStatusCard.style.display = "none";
+  loginCard.style.display = "none";
+  portalWrapper.style.display = "none";
+  appContent.classList.remove("auth-centered");
+  setBottomNavActive("navSettingsBtn");
+  playFeedback("tap");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeSettingsView() {
+  settingsCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+  if (verifiedBookingCode) {
+    portalWrapper.style.display = "flex";
+    loginCard.style.display = "none";
+    appContent.classList.remove("auth-centered");
+    setBottomNavActive(screens.slots.classList.contains("active") ? "openSlots" : "navHomeBtn");
+  } else {
+    loginCard.style.display = "block";
+    portalWrapper.style.display = "none";
+    appContent.classList.add("auth-centered");
+    setBottomNavActive("navHomeBtn");
+  }
+}
+
+navSettingsBtn.addEventListener("click", () => {
+  if (settingsCard.style.display === "block") {
+    closeSettingsView();
+  } else {
+    openSettingsView();
+  }
+});
+
+document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+  playFeedback("tap");
+  closeSettingsView();
+});
+
+// FETCH WITH TIMEOUT + RETRY
 async function fetchWithRetry(url, timeoutMs = 8000, retries = 1) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     const controller = new AbortController();
@@ -2551,7 +2845,161 @@ async function fetchWithRetry(url, timeoutMs = 8000, retries = 1) {
   }
 }
 
-// FEATURE #13: MULTI-TOURNAMENT / TIER SELECTOR HANDLER
+// LIVE QR CODE SYNC FROM GOOGLE SHEET
+function normalizeQrSource(rawValue) {
+  const val = String(rawValue || "").trim();
+  if (!val) return "";
+
+  const driveFileMatch = val.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+  if (driveFileMatch && driveFileMatch[1]) {
+    return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1000`;
+  }
+  const driveOpenMatch = val.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i);
+  if (driveOpenMatch && driveOpenMatch[1]) {
+    return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1000`;
+  }
+
+  if (/^https?:\/\//i.test(val)) {
+    return val;
+  }
+
+  if (/^upi:\/\/pay/i.test(val)) {
+    return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(val)}`;
+  }
+
+  if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(val)) {
+    const upiUri = `upi://pay?pa=${encodeURIComponent(val)}&pn=${encodeURIComponent("DJ ESPORTS")}&cu=INR`;
+    return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(upiUri)}`;
+  }
+
+  return "";
+}
+
+function setQrImages(url) {
+  const finalSrc = url || DEFAULT_QR_IMAGE;
+  qrImage.onerror = () => {
+    if (qrImage.src !== DEFAULT_QR_IMAGE) {
+      qrImage.src = DEFAULT_QR_IMAGE;
+      qrFullImage.src = DEFAULT_QR_IMAGE;
+      qrSyncStatus.textContent = "⚠ Sheet image link error — showing backup QR";
+      qrSyncStatus.style.color = "#f59e0b";
+    }
+  };
+  qrImage.src = finalSrc;
+  qrFullImage.src = finalSrc;
+}
+
+async function loadPaymentQrFromSheet() {
+  if (isFetchingQr) return;
+  isFetchingQr = true;
+  qrSyncStatus.textContent = "● Syncing QR from Google Sheet...";
+  qrSyncStatus.style.color = "var(--primary)";
+  if (refreshQrBtn) refreshQrBtn.disabled = true;
+
+  try {
+    const url = QR_SHEET_API_URL + "&_t=" + Date.now();
+    const csvText = await fetchWithRetry(url, 8000, 1);
+    const rows = parseCSVRows(csvText);
+
+    let detectedQrRaw = "";
+    let detectedUpiId = "";
+    let detectedTitle = "";
+    let detectedSub = "";
+
+    const ignoredHeaders = new Set([
+      "qr", "qr code", "qrcode", "qr url", "qr link", "qr_url", "image", "image url",
+      "link", "url", "upi", "upi id", "upi_id", "payment qr", "scanner"
+    ]);
+
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        const cell = (rows[r][c] || "").trim();
+        if (!cell) continue;
+        const lower = cell.toLowerCase();
+
+        if (!detectedQrRaw && !ignoredHeaders.has(lower)) {
+          if (
+            /^https?:\/\//i.test(cell) ||
+            /^upi:\/\/pay/i.test(cell) ||
+            /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(cell)
+          ) {
+            detectedQrRaw = cell;
+          }
+        }
+
+        if (!detectedUpiId) {
+          if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(cell)) {
+            detectedUpiId = cell;
+          } else if (/pa=([a-zA-Z0-9.\-_]+@[a-zA-Z]+)/i.test(cell)) {
+            const m = cell.match(/pa=([a-zA-Z0-9.\-_]+@[a-zA-Z]+)/i);
+            if (m && m[1]) detectedUpiId = m[1];
+          }
+        }
+
+        if (r > 0 && !detectedTitle && c === 0 && !/^https?:\/\//i.test(cell) && !ignoredHeaders.has(lower) && cell.length <= 45) {
+          detectedTitle = cell;
+        }
+        if (r > 0 && !detectedSub && c === 2 && !/^https?:\/\//i.test(cell) && !cell.includes("@") && cell.length <= 60) {
+          detectedSub = cell;
+        }
+      }
+    }
+
+    const resolvedQrUrl = normalizeQrSource(detectedQrRaw);
+
+    if (resolvedQrUrl) {
+      setQrImages(resolvedQrUrl);
+      const syncTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      qrSyncStatus.textContent = `✓ Live QR Synced from Sheet (${syncTime})`;
+      qrSyncStatus.style.color = "#10b981";
+    } else {
+      setQrImages(DEFAULT_QR_IMAGE);
+      qrSyncStatus.textContent = "● Sheet empty — add QR link or UPI ID in Sheet";
+      qrSyncStatus.style.color = "#f59e0b";
+    }
+
+    if (detectedTitle) {
+      qrSheetTitle.textContent = detectedTitle;
+    }
+    if (detectedSub) {
+      qrSheetSub.textContent = detectedSub;
+      qrFsCaption.textContent = detectedSub;
+    }
+
+    if (detectedUpiId) {
+      qrUpiText.textContent = "UPI ID: " + detectedUpiId;
+      qrUpiPill.style.display = "inline-flex";
+      qrUpiPill.onclick = () => {
+        copyTextSafe(detectedUpiId, () => {
+          playFeedback("success");
+          showToast("UPI ID copied: " + detectedUpiId, "success", "📋");
+          qrUpiText.textContent = "✓ Copied: " + detectedUpiId;
+          setTimeout(() => {
+            qrUpiText.textContent = "UPI ID: " + detectedUpiId;
+          }, 2000);
+        });
+      };
+    } else {
+      qrUpiPill.style.display = "none";
+    }
+  } catch (err) {
+    setQrImages(DEFAULT_QR_IMAGE);
+    qrSyncStatus.textContent = "⚠ Offline — using backup QR";
+    qrSyncStatus.style.color = "#f59e0b";
+  } finally {
+    isFetchingQr = false;
+    if (refreshQrBtn) refreshQrBtn.disabled = false;
+  }
+}
+
+if (refreshQrBtn) {
+  refreshQrBtn.addEventListener("click", () => {
+    playFeedback("tap");
+    loadPaymentQrFromSheet();
+  });
+}
+
+// MULTI-TOURNAMENT / TIER SELECTOR
 function syncTierUI() {
   const opt = tournamentTierSelect.options[tournamentTierSelect.selectedIndex];
   if (!opt) return;
@@ -2563,28 +3011,36 @@ function syncTierUI() {
 tournamentTierSelect.addEventListener("change", () => {
   syncTierUI();
   saveDraftForm();
+  playFeedback("tap");
 });
-syncTierUI();
 
-// FEATURE #5: TRACK MY APPLICATION / BOOKING STATUS TAB LOGIC
+// TRACK APPLICATION / BOOKING STATUS
 function openTrackView() {
+  closeAllOverlays();
+  settingsCard.style.display = "none";
   trackStatusCard.style.display = "block";
-  openTrackBtn.classList.add("active-tab");
   loginCard.style.display = "none";
   portalWrapper.style.display = "none";
+  appContent.classList.remove("auth-centered");
+  setBottomNavActive("openTrackBtn");
+  playFeedback("tap");
   trackQueryInput.focus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function closeTrackView() {
   trackStatusCard.style.display = "none";
-  openTrackBtn.classList.remove("active-tab");
+  settingsCard.style.display = "none";
   if (verifiedBookingCode) {
-    portalWrapper.style.display = "block";
+    portalWrapper.style.display = "flex";
     loginCard.style.display = "none";
+    appContent.classList.remove("auth-centered");
+    setBottomNavActive(screens.slots.classList.contains("active") ? "openSlots" : "navHomeBtn");
   } else {
     loginCard.style.display = "block";
     portalWrapper.style.display = "none";
+    appContent.classList.add("auth-centered");
+    setBottomNavActive("navHomeBtn");
   }
 }
 
@@ -2596,12 +3052,28 @@ openTrackBtn.addEventListener("click", () => {
   }
 });
 
+navHomeBtn.addEventListener("click", () => {
+  closeAllOverlays();
+  settingsCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+  if (verifiedBookingCode) {
+    showScreen(lastFormScreen || "details");
+  } else {
+    loginCard.style.display = "block";
+    portalWrapper.style.display = "none";
+    appContent.classList.add("auth-centered");
+  }
+  setBottomNavActive("navHomeBtn");
+  playFeedback("tap");
+});
+
 document.getElementById("closeTrackBtn").addEventListener("click", closeTrackView);
 
 async function searchBookingStatus() {
   const rawQuery = trackQueryInput.value.trim();
   if (!rawQuery) {
     trackQueryInput.classList.add("input-error", "shake");
+    playFeedback("error");
     setTimeout(() => trackQueryInput.classList.remove("shake"), 400);
     trackQueryInput.focus();
     return;
@@ -2609,12 +3081,12 @@ async function searchBookingStatus() {
   trackQueryInput.classList.remove("input-error");
 
   runTrackSearchBtn.disabled = true;
-  runTrackSearchBtn.textContent = "CHECKING...";
+  runTrackSearchBtn.textContent = "...";
   trackResultBox.className = "track-result-box active";
   trackResTitle.textContent = "Syncing with Live Register...";
   trackResBadge.className = "badge-status badge-pending";
-  trackResBadge.textContent = "SEARCHING";
-  trackResMeta.textContent = "Fetching latest slot allocation records from Google Sheets...";
+  trackResBadge.textContent = "CHECKING";
+  trackResMeta.textContent = "Fetching latest slot allocation records...";
 
   try {
     const url = SLOT_API_URL + "&_t=" + Date.now();
@@ -2657,36 +3129,41 @@ async function searchBookingStatus() {
         trackResTitle.textContent = `${teamName} — ${slotCode}`;
         trackResBadge.className = "badge-status badge-avail";
         trackResBadge.textContent = "✓ ALLOTTED";
-        trackResMeta.innerHTML = `<strong>Confirmation Status:</strong> Official slot confirmed!<br><strong>Assigned Lobby Position:</strong> ${slotCode} (Sit strictly in Slot #${matchedSlot} during custom room check-in).`;
+        trackResMeta.innerHTML = `<strong>Confirmation:</strong> Official slot confirmed!<br><strong>Lobby Position:</strong> ${slotCode} (Sit strictly in Slot #${matchedSlot}).`;
+        playFeedback("success");
       } else if (isPending) {
         trackResultBox.className = "track-result-box active status-pending";
         trackResTitle.textContent = `${teamName} — ${slotCode}`;
         trackResBadge.className = "badge-status badge-pending";
-        trackResBadge.textContent = "⏳ VERIFICATION PENDING";
-        trackResMeta.innerHTML = `<strong>Status:</strong> Slot reserved under provisional hold.<br><strong>Action Required:</strong> Ensure your 12-digit UTR &amp; payment screenshot have been sent on WhatsApp Desk.`;
+        trackResBadge.textContent = "⏳ PENDING";
+        trackResMeta.innerHTML = `<strong>Status:</strong> Slot reserved under provisional hold.<br><strong>Action:</strong> Send 12-digit UTR &amp; payment screenshot on WhatsApp Desk.`;
+        playFeedback("tap");
       } else {
         trackResultBox.className = "track-result-box active";
         trackResTitle.textContent = `${slotCode} — Currently Vacant`;
         trackResBadge.className = "badge-status badge-avail";
         trackResBadge.textContent = "VACANT";
-        trackResMeta.textContent = `No squad is currently registered on ${slotCode}.`;
+        trackResMeta.textContent = `No squad is registered on ${slotCode}.`;
+        playFeedback("tap");
       }
     } else {
       trackResultBox.className = "track-result-box active status-notfound";
-      trackResTitle.textContent = `No Record Found for "${rawQuery}"`;
+      trackResTitle.textContent = `No Record for "${rawQuery}"`;
       trackResBadge.className = "badge-status badge-booked";
       trackResBadge.textContent = "NOT FOUND";
-      trackResMeta.innerHTML = `Your squad name is not listed in the live register yet. If you just submitted your form, wait 5–10 minutes for admin UTR verification or tap <strong>📞 DESK CONTACT</strong>.`;
+      trackResMeta.innerHTML = `Not listed yet. If you just submitted, wait 5–10 mins for admin UTR check or open <strong>Rules</strong>.`;
+      playFeedback("error");
     }
   } catch (err) {
     trackResultBox.className = "track-result-box active status-notfound";
     trackResTitle.textContent = "Connection Error";
     trackResBadge.className = "badge-status badge-booked";
     trackResBadge.textContent = "OFFLINE";
-    trackResMeta.textContent = "Unable to connect to live register. Please check your internet connection and try again.";
+    trackResMeta.textContent = "Unable to connect to live register. Check your internet connection.";
+    playFeedback("error");
   } finally {
     runTrackSearchBtn.disabled = false;
-    runTrackSearchBtn.textContent = "CHECK STATUS";
+    runTrackSearchBtn.textContent = "CHECK";
   }
 }
 
@@ -2698,28 +3175,32 @@ trackQueryInput.addEventListener("keydown", (e) => {
   }
 });
 
-// FEATURE #49: CAPTAIN CONTACT MODAL CONTROLS
-document.getElementById("openContactBtn").addEventListener("click", () => {
-  contactModal.classList.add("active");
+// DESK & RULES BOTTOM SHEET
+document.getElementById("openMoreMenuBtn").addEventListener("click", () => {
+  moreMenuModal.classList.add("active");
+  syncBodyScrollLock();
+  playFeedback("tap");
+});
+document.getElementById("closeMoreMenuBtn").addEventListener("click", () => {
+  moreMenuModal.classList.remove("active");
   syncBodyScrollLock();
 });
-document.getElementById("closeContactModalBtn").addEventListener("click", () => {
-  contactModal.classList.remove("active");
-  syncBodyScrollLock();
-});
-contactModal.addEventListener("click", (e) => {
-  if (e.target === contactModal) {
-    contactModal.classList.remove("active");
+moreMenuModal.addEventListener("click", (e) => {
+  if (e.target === moreMenuModal) {
+    moreMenuModal.classList.remove("active");
     syncBodyScrollLock();
   }
 });
 
-// SLOT PICKER MODAL CONTROLS
+// SLOT PICKER BOTTOM SHEET
 function openSlotPickerModal() {
   slotPickerModal.classList.add("active");
   syncBodyScrollLock();
+  playFeedback("tap");
   if (cachedSlotItems.length === 0) {
     loadSlots();
+  } else {
+    renderSlots(cachedSlotItems);
   }
 }
 
@@ -2735,17 +3216,17 @@ openSlotPickerBtn.addEventListener("keydown", (e) => {
     openSlotPickerModal();
   }
 });
-
 document.getElementById("closeSlotPickerBtn").addEventListener("click", closeSlotPickerModal);
-
 slotPickerModal.addEventListener("click", (e) => {
   if (e.target === slotPickerModal) closeSlotPickerModal();
 });
 
-// FULL-SCREEN QR VIEWER CONTROLS
+// FULL-SCREEN QR VIEWER
 function openFullScreenQr() {
+  qrFullImage.src = qrImage.src;
   qrFullModal.classList.add("active");
   syncBodyScrollLock();
+  playFeedback("tap");
 }
 
 function closeFullScreenQr() {
@@ -2760,7 +3241,7 @@ document.getElementById("qrBackBottomBtn").addEventListener("click", closeFullSc
 // LANGUAGE SWITCHER
 function applyLanguage(lang) {
   currentLang = lang;
-  sessionStorage.setItem("dj_lang", lang);
+  localStorage.setItem("dj_lang", lang);
   langToggleBtn.textContent = i18nDict[lang].langBtn;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -2775,14 +3256,16 @@ function applyLanguage(lang) {
 }
 
 langToggleBtn.addEventListener("click", () => {
+  playFeedback("tap");
   applyLanguage(currentLang === "en" ? "hi" : "en");
 });
-applyLanguage(currentLang);
 
 // RULES MODAL
 document.getElementById("openRulesBtn").addEventListener("click", () => {
+  moreMenuModal.classList.remove("active");
   rulesModal.classList.add("active");
   syncBodyScrollLock();
+  playFeedback("tap");
 });
 document.getElementById("closeRulesBtn").addEventListener("click", () => {
   rulesModal.classList.remove("active");
@@ -2804,7 +3287,7 @@ function updateCountdown() {
   const hrs = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, "0");
   const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
   const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-  document.getElementById("countdownTimer").textContent = `⏳ Closes In: ${hrs}h : ${mins}m : ${secs}s`;
+  document.getElementById("countdownTimer").textContent = `⏳ ${hrs}h : ${mins}m : ${secs}s`;
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
@@ -2812,13 +3295,16 @@ setInterval(updateCountdown, 1000);
 // SLOT SELECTION LOGIC
 function selectPreferredSlot(slotNum) {
   if (slotNum !== null && occupiedSlotsSet.has(slotNum)) {
-    setAlert(formAlert, "error", `Slot #${String(slotNum).padStart(2, "0")} is already allotted or pending. Please choose a Vacant slot.`);
+    setAlert(formAlert, "error", `Slot #${String(slotNum).padStart(2, "0")} is already allotted or pending. Choose a Vacant slot.`);
+    playFeedback("error");
     return false;
   }
   setAlert(formAlert, "", "");
   preferredSlotNumber = slotNum;
   updateSelectedSlotUI();
   saveDraftForm();
+  playFeedback("success");
+  showToast(slotNum ? `Locked SLOT-${String(slotNum).padStart(2, "0")}` : "Auto-Allot selected", "success", "🎯");
   return true;
 }
 
@@ -2845,13 +3331,14 @@ toggleSubBtn.addEventListener("click", () => {
   toggleSubBtn.textContent = isOpen
     ? "− Remove 5th Substitute Player (P5)"
     : "+ Add 5th Substitute Player (P5 — Optional)";
+  playFeedback("tap");
   if (!isOpen) {
     player5Input.value = "";
     saveDraftForm();
   }
 });
 
-// ROBUST CSV PARSER
+// CSV PARSER
 function parseCSVLine(line) {
   const result = [];
   let cur = "";
@@ -2896,9 +3383,18 @@ function setAlert(el, type, msg) {
   el.textContent = msg;
 }
 
+// UPDATE PROGRESS STEPPER PILLS
+function updateStepper(activeName) {
+  // Stepper UI removed
+}
+
 function showScreen(name) {
+  closeAllOverlays();
+  settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
-  openTrackBtn.classList.remove("active-tab");
+  portalWrapper.style.display = "flex";
+  loginCard.style.display = "none";
+  appContent.classList.remove("auth-centered");
 
   Object.values(screens).forEach(screen => screen.classList.remove("active"));
   if (screens[name]) {
@@ -2906,44 +3402,28 @@ function showScreen(name) {
   }
 
   const isSlots = name === "slots";
-  stepperBox.style.display = isSlots ? "none" : "block";
   mainFormCard.style.display = isSlots ? "none" : "block";
 
-  openSlotsBtn.classList.toggle("active-view", isSlots);
-  openSlotsLabel.textContent = isSlots ? "← FORM VIEW" : "SLOT STATUS";
+  setBottomNavActive(isSlots ? "openSlots" : "navHomeBtn");
 
   if (!isSlots) {
     lastFormScreen = name;
     const titles = {
-      details: "Application Form — Squad Registration",
-      payment: "Step 2 — Entry Fee Payment Challan",
-      booking: "Step 3 — Final Review & Official E-Receipt"
+      details: "Squad Registration",
+      payment: "Fee Payment Challan",
+      booking: "Review & E-Receipt"
     };
     bannerTitle.textContent = titles[name] || titles.details;
+  }
 
-    const current = name === "details" ? 0 : name === "payment" ? 1 : 2;
-    steps.forEach((step, index) => {
-      step.classList.toggle("active", index === current);
-      step.classList.toggle("done", index < current);
-    });
-    lines.forEach((line, index) => {
-      line.classList.toggle("done", index < current);
-    });
+  if (name === "payment") {
+    loadPaymentQrFromSheet();
   }
 
   requestAnimationFrame(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
-
-steps.forEach((stepEl, idx) => {
-  stepEl.addEventListener("click", () => {
-    if (stepEl.classList.contains("done")) {
-      if (idx === 0) showScreen("details");
-      if (idx === 1) showScreen("payment");
-    }
-  });
-});
 
 function checkSavedReceiptRecovery() {
   try {
@@ -2954,10 +3434,14 @@ function checkSavedReceiptRecovery() {
     }
     const saved = JSON.parse(raw);
     if (saved && saved.team && saved.utr) {
-      savedReceiptLabel.textContent = `📄 Last E-Receipt: ${saved.team} (${saved.appId})`;
+      savedReceiptLabel.textContent = `📄 Saved Slip: ${saved.team}`;
       savedReceiptBar.classList.add("active");
+    } else {
+      savedReceiptBar.classList.remove("active");
     }
-  } catch (e) {}
+  } catch (e) {
+    savedReceiptBar.classList.remove("active");
+  }
 }
 
 document.getElementById("restoreReceiptBtn").addEventListener("click", () => {
@@ -2966,6 +3450,7 @@ document.getElementById("restoreReceiptBtn").addEventListener("click", () => {
     if (!saved.team) return;
     applicationId = saved.appId || applicationId;
     appIdBadge.textContent = applicationId;
+    settingsAppIdLabel.textContent = applicationId;
     if (saved.tier) {
       tournamentTierSelect.value = saved.tier;
       syncTierUI();
@@ -2986,6 +3471,7 @@ document.getElementById("restoreReceiptBtn").addEventListener("click", () => {
     paymentCheckbox.checked = true;
     updatePaymentButtonState();
     populateSummarySheet(saved);
+    playFeedback("success");
     showScreen("booking");
   } catch (e) {}
 });
@@ -2993,44 +3479,76 @@ document.getElementById("restoreReceiptBtn").addEventListener("click", () => {
 function unlockPortal(code) {
   verifiedBookingCode = code;
   sessionStorage.setItem("dj_verified_code", code);
+  if (appSettings.rememberCode) {
+    localStorage.setItem("dj_saved_code_persist", code);
+  }
 
+  settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
-  openTrackBtn.classList.remove("active-tab");
   loginCard.style.display = "none";
-  portalWrapper.style.display = "block";
-  openSlotsBtn.style.display = "inline-flex";
+  portalWrapper.style.display = "flex";
   logoutBtn.style.display = "inline-flex";
+  appBottomNav.classList.add("visible");
+  appContent.classList.remove("auth-centered");
+  appContent.classList.add("is-logged-in");
 
-  activeCodeBadge.textContent = "✓ Verified Code: " + code;
-  noticeText.textContent = "All slots are allotted strictly on a First-Come, First-Served basis after UTR & fee verification.";
+  activeCodeBadge.textContent = "✓ Code: " + code;
+  noticeText.textContent = "Slots allotted First-Come, First-Served after UTR check.";
+
+  if (appSettings.defaultTier) {
+    tournamentTierSelect.value = appSettings.defaultTier;
+    syncTierUI();
+  }
 
   restoreDraftForm();
   checkSavedReceiptRecovery();
+  manageAutoSyncTimer();
   showScreen("details");
   loadSlots();
+  loadPaymentQrFromSheet();
 }
 
 function lockPortal() {
   verifiedBookingCode = "";
+  preferredSlotNumber = null;
   sessionStorage.removeItem("dj_verified_code");
+  localStorage.removeItem("dj_saved_code_persist");
 
+  if (autoSyncIntervalId) {
+    clearInterval(autoSyncIntervalId);
+    autoSyncIntervalId = null;
+  }
+
+  closeAllOverlays();
+  settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
-  openTrackBtn.classList.remove("active-tab");
   portalWrapper.style.display = "none";
-  openSlotsBtn.style.display = "none";
   logoutBtn.style.display = "none";
+  appBottomNav.classList.remove("visible");
+  appContent.classList.remove("is-logged-in");
+  appContent.classList.add("auth-centered");
   loginCard.style.display = "block";
   bookingCodeInput.value = "";
+  
+  // Reset form & payment states cleanly on logout
+  draftFieldIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = "";
+      el.classList.remove("input-error");
+    }
+  });
+  subPlayerWrap.classList.remove("active");
+  toggleSubBtn.textContent = "+ Add 5th Substitute Player (P5 — Optional)";
+  paymentCheckbox.checked = false;
+  updatePaymentButtonState();
+
+  updateSelectedSlotUI();
+  setBottomNavActive("navHomeBtn");
   setAlert(loginAlert, "", "");
   setAlert(formAlert, "", "");
   setAlert(paymentAlert, "", "");
-  successModal.classList.remove("active");
-  slotPickerModal.classList.remove("active");
-  rulesModal.classList.remove("active");
-  contactModal.classList.remove("active");
-  closeFullScreenQr();
-  syncBodyScrollLock();
-  noticeText.textContent = "Authorized Booking Code verification is mandatory to access the registration portal.";
+  noticeText.textContent = "Booking Code required to unlock registration";
 }
 
 loginForm.addEventListener("submit", async function (e) {
@@ -3040,6 +3558,7 @@ loginForm.addEventListener("submit", async function (e) {
   if (!enteredCode) {
     setAlert(loginAlert, "error", "Please enter a valid Booking Code.");
     bookingCodeInput.classList.add("input-error", "shake");
+    playFeedback("error");
     setTimeout(() => bookingCodeInput.classList.remove("shake"), 400);
     bookingCodeInput.focus();
     return;
@@ -3047,8 +3566,8 @@ loginForm.addEventListener("submit", async function (e) {
 
   bookingCodeInput.classList.remove("input-error");
   verifyLoginBtn.disabled = true;
-  verifyLoginBtn.textContent = "VERIFYING WITH OFFICIAL SERVER...";
-  setAlert(loginAlert, "loading", "Checking Booking Code in official Google Sheets database...");
+  verifyLoginBtn.textContent = "VERIFYING CODE...";
+  setAlert(loginAlert, "loading", "Verifying Booking Code with official server...");
 
   try {
     const url = LOGIN_CODES_API_URL + "&_t=" + Date.now();
@@ -3068,24 +3587,31 @@ loginForm.addEventListener("submit", async function (e) {
     }
 
     if (validCodes.has(enteredCode.toLowerCase())) {
-      setAlert(loginAlert, "success", "✓ Code Verified! Unlocking registration portal...");
+      setAlert(loginAlert, "success", "✓ Code Verified! Unlocking app...");
+      playFeedback("success");
       setTimeout(() => {
         unlockPortal(enteredCode);
-      }, 280);
+      }, 240);
     } else {
-      setAlert(loginAlert, "error", "✕ Invalid Booking Code. Please check your code or contact DJ ESPORTS admin.");
+      setAlert(loginAlert, "error", "✕ Invalid Booking Code. Check your code or contact DJ ESPORTS desk.");
       bookingCodeInput.classList.add("input-error", "shake");
+      playFeedback("error");
       setTimeout(() => bookingCodeInput.classList.remove("shake"), 400);
     }
   } catch (err) {
-    setAlert(loginAlert, "error", "Network timeout or connection failed! Check your internet connection and ensure the Google Sheet is publicly viewable.");
+    setAlert(loginAlert, "error", "Network timeout! Check your internet connection and try again.");
+    playFeedback("error");
   } finally {
     verifyLoginBtn.disabled = false;
-    verifyLoginBtn.innerHTML = `<span data-i18n="verifyBtn">${i18nDict[currentLang].verifyBtn}</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+    verifyLoginBtn.innerHTML = `<span data-i18n="verifyBtn">${i18nDict[currentLang].verifyBtn}</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
   }
 });
 
-logoutBtn.addEventListener("click", lockPortal);
+logoutBtn.addEventListener("click", () => {
+  playFeedback("tap");
+  lockPortal();
+  showToast("Logged out from session", "info", "🔒");
+});
 
 // INPUT FILTERS & DRAFT STORAGE
 const whatsappInput = document.getElementById("whatsappNumber");
@@ -3190,6 +3716,7 @@ form.addEventListener("submit", function (e) {
     const input = document.getElementById(id);
     if (!input.value.trim()) {
       input.classList.add("input-error", "shake");
+      playFeedback("error");
       setTimeout(() => input.classList.remove("shake"), 400);
       input.focus();
       setAlert(formAlert, "error", "Please fill in all mandatory squad details (*).");
@@ -3200,15 +3727,17 @@ form.addEventListener("submit", function (e) {
   const details = getDetails();
   if (!/^[6-9][0-9]{9}$/.test(details.phone)) {
     whatsappInput.classList.add("input-error", "shake");
+    playFeedback("error");
     setTimeout(() => whatsappInput.classList.remove("shake"), 400);
     whatsappInput.focus();
-    setAlert(formAlert, "error", "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
+    setAlert(formAlert, "error", "Enter a valid 10-digit Indian mobile number starting with 6–9.");
     return;
   }
 
   if (allottedTeamNamesSet.has(details.team.toLowerCase())) {
     const teamInput = document.getElementById("teamName");
     teamInput.classList.add("input-error", "shake");
+    playFeedback("error");
     setTimeout(() => teamInput.classList.remove("shake"), 400);
     teamInput.focus();
     setAlert(formAlert, "error", `Squad "${details.team}" is already registered in the live Slot Register.`);
@@ -3218,18 +3747,20 @@ form.addEventListener("submit", function (e) {
   const enteredPlayers = details.players.filter(p => p && p !== "None").map(p => p.toLowerCase());
   const uniquePlayers = new Set(enteredPlayers);
   if (uniquePlayers.size !== enteredPlayers.length) {
-    setAlert(formAlert, "error", "Duplicate player IGN detected! Each player in the squad must have a unique in-game name.");
+    playFeedback("error");
+    setAlert(formAlert, "error", "Duplicate player IGN detected! Each player must have a unique IGN.");
     return;
   }
 
   if (preferredSlotNumber && occupiedSlotsSet.has(preferredSlotNumber)) {
     selectPreferredSlot(null);
-    setAlert(formAlert, "error", "Your previously selected slot was just allotted! Please pick another vacant slot.");
+    setAlert(formAlert, "error", "Your selected slot was just allotted! Pick another vacant slot.");
     return;
   }
 
   saveDraftForm();
   syncTierUI();
+  playFeedback("success");
   showScreen("payment");
 });
 
@@ -3242,15 +3773,18 @@ function updatePaymentButtonState() {
   paymentStatus.classList.toggle("ready", ready);
 
   if (ready) {
-    paymentStatus.textContent = "✓ Status: 12-Digit UTR & Self-Declaration Verified. You may proceed.";
+    paymentStatus.textContent = "✓ Ready: 12-Digit UTR & Declaration Verified.";
   } else if (!validUtr) {
-    paymentStatus.textContent = "Status: Enter a valid 12-digit numeric UPI UTR / Reference number above.";
+    paymentStatus.textContent = "Status: Enter a valid 12-digit numeric UPI UTR above.";
   } else {
-    paymentStatus.textContent = "Status: Tick the self-declaration checkbox above to proceed.";
+    paymentStatus.textContent = "Status: Tick the self-declaration checkbox above.";
   }
 }
 
-paymentCheckbox.addEventListener("change", updatePaymentButtonState);
+paymentCheckbox.addEventListener("change", () => {
+  playFeedback("tap");
+  updatePaymentButtonState();
+});
 
 function populateSummarySheet(d) {
   document.getElementById("summaryAppId").textContent = d.appId;
@@ -3271,9 +3805,10 @@ continueBooking.addEventListener("click", function () {
   const d = getDetails();
   if (!/^[0-9]{12}$/.test(d.utr)) {
     utrInput.classList.add("input-error", "shake");
+    playFeedback("error");
     setTimeout(() => utrInput.classList.remove("shake"), 400);
     utrInput.focus();
-    setAlert(paymentAlert, "error", "Please enter a valid 12-digit UPI UTR / Reference Number.");
+    setAlert(paymentAlert, "error", "Enter a valid 12-digit UPI UTR / Reference Number.");
     return;
   }
   if (!paymentCheckbox.checked) return;
@@ -3281,11 +3816,18 @@ continueBooking.addEventListener("click", function () {
   localStorage.setItem("dj_last_submission", JSON.stringify(d));
   checkSavedReceiptRecovery();
   populateSummarySheet(d);
+  playFeedback("success");
   showScreen("booking");
 });
 
-document.getElementById("backDetails").addEventListener("click", () => showScreen("details"));
-document.getElementById("backPayment").addEventListener("click", () => showScreen("payment"));
+document.getElementById("backDetails").addEventListener("click", () => {
+  playFeedback("tap");
+  showScreen("details");
+});
+document.getElementById("backPayment").addEventListener("click", () => {
+  playFeedback("tap");
+  showScreen("payment");
+});
 
 // HTML5 CANVAS OFFICIAL E-RECEIPT GENERATOR (PNG DOWNLOAD)
 function generateAndDownloadReceipt() {
@@ -3412,12 +3954,15 @@ function generateAndDownloadReceipt() {
   link.download = `DJ_ESPORTS_Receipt_${cleanTeam}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
+
+  playFeedback("success");
+  showToast("E-Receipt PNG downloaded!", "success", "⬇");
 }
 
 document.getElementById("downloadReceiptBtn").addEventListener("click", generateAndDownloadReceipt);
 document.getElementById("modalReceiptBtn").addEventListener("click", generateAndDownloadReceipt);
 
-// WHATSAPP URL GENERATOR & MODAL OPENER
+// WHATSAPP DISPATCH
 document.getElementById("sendWhatsApp").addEventListener("click", function () {
   const d = getDetails();
   if (!paymentCheckbox.checked || !/^[0-9]{12}$/.test(d.utr)) {
@@ -3464,22 +4009,15 @@ Please verify our 12-digit UTR & screenshot and allot our squad slot.
   copyStatus.textContent = "";
   successModal.classList.add("active");
   syncBodyScrollLock();
+  playFeedback("success");
 });
 
-copyMsgBtn.addEventListener("click", async function () {
+copyMsgBtn.addEventListener("click", function () {
   if (!generatedWhatsappMessage) return;
-  try {
-    await navigator.clipboard.writeText(generatedWhatsappMessage);
+  copyTextSafe(generatedWhatsappMessage, () => {
+    playFeedback("success");
     copyStatus.textContent = "✓ Message copied! Paste it in WhatsApp chat.";
-  } catch (err) {
-    const ta = document.createElement("textarea");
-    ta.value = generatedWhatsappMessage;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    copyStatus.textContent = "✓ Message copied! Paste it in WhatsApp chat.";
-  }
+  });
 });
 
 document.getElementById("closeModal").addEventListener("click", () => {
@@ -3500,12 +4038,12 @@ document.addEventListener("keydown", (e) => {
     closeSlotPickerModal();
     successModal.classList.remove("active");
     rulesModal.classList.remove("active");
-    contactModal.classList.remove("active");
+    moreMenuModal.classList.remove("active");
     syncBodyScrollLock();
   }
 });
 
-// RENDER BOTH LIVE SLOT REGISTRY & SLOT PICKER MODAL LIST
+// RENDER SLOTS IN BOTH LIVE REGISTER & PICKER SHEET
 function renderSlots(items) {
   cachedSlotItems = Array.isArray(items) ? items : [];
   const byNumber = new Map();
@@ -3529,7 +4067,6 @@ function renderSlots(items) {
   slotList.innerHTML = "";
   slotPickerList.innerHTML = "";
 
-  // Add Auto-Allot option at top of Slot Picker Modal
   const autoItem = document.createElement("div");
   autoItem.className = "picker-item" + (preferredSlotNumber === null ? " selected" : "");
   autoItem.setAttribute("data-slot", "auto");
@@ -3574,7 +4111,6 @@ function renderSlots(items) {
       saveDraftForm();
     }
 
-    // Build Item in Slot Picker Modal List
     const pItem = document.createElement("div");
     pItem.className = "picker-item" + (isVacant ? "" : " disabled") + (preferredSlotNumber === n ? " selected" : "");
     pItem.setAttribute("data-slot", String(n));
@@ -3614,13 +4150,13 @@ function renderSlots(items) {
     } else {
       pItem.addEventListener("click", () => {
         pItem.classList.add("shake");
+        playFeedback("error");
         setTimeout(() => pItem.classList.remove("shake"), 350);
       });
     }
 
     slotPickerList.appendChild(pItem);
 
-    // Build Row in Full Slot Registry Screen
     const slotLabel = "slot-" + String(n).padStart(2, "0");
     const matchesSearch = !searchQuery || slotLabel.includes(searchQuery) || team.toLowerCase().includes(searchQuery) || String(n) === searchQuery;
     const matchesFilter =
@@ -3676,7 +4212,7 @@ function renderSlots(items) {
   capacityBadge.textContent = `${available} Vacant / 25`;
   pickerModalCount.textContent = `${available} Vacant`;
   slotCount.textContent = `${totalOccupied} / 25 FILLED`;
-  slotMessage.textContent = `● Live Synced at ${syncTime} · Tap any green VACANT row above to select it directly.`;
+  slotMessage.textContent = `● Live Synced at ${syncTime} · Tap any VACANT row to select.`;
 
   const isFull = totalOccupied >= 25;
   quotaFullBanner.classList.toggle("active", isFull);
@@ -3686,7 +4222,6 @@ function renderSlots(items) {
 slotSearchInput.addEventListener("input", () => renderSlots(cachedSlotItems));
 slotStatusFilter.addEventListener("change", () => renderSlots(cachedSlotItems));
 
-// SMART SLOT CSV PARSER
 function parseSlotCSV(text) {
   const rows = parseCSVRows(text);
   const result = [];
@@ -3717,15 +4252,17 @@ function parseSlotCSV(text) {
   return result;
 }
 
-async function loadSlots() {
+async function loadSlots(silent = false) {
   if (isFetchingSlots) return;
   isFetchingSlots = true;
 
-  slotMessage.textContent = "Connecting to official Google Sheets register...";
-  slotCount.textContent = "Syncing...";
-  refreshIcon.classList.add("spin-icon");
-  refreshSlotsBtn.disabled = true;
-  refreshBtnText.textContent = "SYNCING REGISTER...";
+  if (!silent) {
+    slotMessage.textContent = "Syncing with Google Sheets register...";
+    slotCount.textContent = "Syncing...";
+    refreshIcon.classList.add("spin-icon");
+    refreshSlotsBtn.disabled = true;
+    refreshBtnText.textContent = "SYNCING...";
+  }
 
   try {
     const url = SLOT_API_URL + "&_t=" + Date.now();
@@ -3733,20 +4270,37 @@ async function loadSlots() {
     const slotsData = parseSlotCSV(csvText);
     renderSlots(slotsData);
   } catch (error) {
-    slotList.innerHTML = "";
-    slotCount.textContent = "Offline";
-    slotMessage.textContent = "Slots load nahi ho paaye. Kripya internet check karein ya verify karein ki Google Sheet 'Anyone with the link can view' par set ho.";
+    if (!silent) {
+      slotList.innerHTML = "";
+      slotCount.textContent = "Offline";
+      slotMessage.textContent = "Slots load nahi ho paaye. Internet connection check karein.";
+    }
   } finally {
     isFetchingSlots = false;
     refreshIcon.classList.remove("spin-icon");
     refreshSlotsBtn.disabled = false;
-    refreshBtnText.textContent = "REFRESH REGISTER";
+    refreshBtnText.textContent = "SYNC LIVE SLOTS";
   }
 }
 
 openSlotsBtn.addEventListener("click", () => {
+  closeAllOverlays();
+  const wasSettingsOpen = settingsCard.style.display === "block";
+  const wasTrackOpen = trackStatusCard.style.display === "block";
+  settingsCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+
+  if (!verifiedBookingCode) {
+    loginCard.style.display = "block";
+    portalWrapper.style.display = "none";
+    setBottomNavActive("navHomeBtn");
+    setAlert(loginAlert, "error", "Enter your Booking Code first to view & select live slots.");
+    bookingCodeInput.focus();
+    return;
+  }
+  playFeedback("tap");
   const isCurrentlySlots = screens.slots.classList.contains("active");
-  if (isCurrentlySlots) {
+  if (isCurrentlySlots && !wasSettingsOpen && !wasTrackOpen) {
     showScreen(lastFormScreen || "details");
   } else {
     showScreen("slots");
@@ -3754,13 +4308,21 @@ openSlotsBtn.addEventListener("click", () => {
   }
 });
 
-refreshSlotsBtn.addEventListener("click", loadSlots);
+refreshSlotsBtn.addEventListener("click", () => {
+  playFeedback("tap");
+  loadSlots();
+});
 document.getElementById("backFromSlots").addEventListener("click", () => {
+  playFeedback("tap");
   showScreen(lastFormScreen || "details");
 });
 
-// RESTORE SESSION SAFELY
-const savedCode = sessionStorage.getItem("dj_verified_code");
+// INITIALIZE SETTINGS, LANGUAGE & SESSION RESTORE
+applyAppSettings();
+applyLanguage(currentLang);
+syncTierUI();
+
+const savedCode = sessionStorage.getItem("dj_verified_code") || (appSettings.rememberCode ? localStorage.getItem("dj_saved_code_persist") : "");
 if (savedCode) {
   unlockPortal(savedCode);
 }
