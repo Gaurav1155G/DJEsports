@@ -101,6 +101,30 @@ body.modal-open {
   overflow: hidden;
 }
 
+/* LOCK LOGIN SCREEN SO IT NEVER MOVES OR SCROLLS */
+body.login-locked,
+html.login-locked {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  overscroll-behavior: none !important;
+}
+
+body.login-locked .app-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body.login-locked .app-content.auth-centered {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding-top: calc(108px + var(--safe-top));
+  padding-bottom: calc(12px + var(--safe-bottom));
+  gap: 10px;
+  justify-content: center;
+}
+
 /* REDUCED MOTION SUPPORT */
 html[data-motion="reduced"] *,
 html[data-motion="reduced"] *::before,
@@ -203,15 +227,23 @@ html[data-compact="true"] select {
 .app-toast.warn { border-color: rgba(245, 158, 11, 0.65); }
 .app-toast.error { border-color: rgba(239, 68, 68, 0.65); }
 
-/* TOP APP BAR */
-.app-topbar {
-  position: sticky;
+/* FIXED HEADER WRAPPER (TOP BAR + LIVE RIBBON NEVER MOVE) */
+.app-fixed-header {
+  position: fixed;
   top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
   z-index: 45;
-  padding: calc(10px + var(--safe-top)) 14px 10px;
   background: var(--topbar-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+
+/* TOP APP BAR */
+.app-topbar {
+  padding: calc(10px + var(--safe-top)) 14px 10px;
   border-bottom: 1px solid var(--app-border);
   display: flex;
   align-items: center;
@@ -314,16 +346,17 @@ html[data-compact="true"] select {
   display: none;
 }
 
-/* LIVE TICKER / COUNTDOWN RIBBON */
+/* LIVE TICKER / BOOKING CODE CONTACT RIBBON */
 .app-live-ribbon {
   background: linear-gradient(90deg, rgba(249, 115, 22, 0.14), rgba(59, 130, 246, 0.12));
   border-bottom: 1px solid var(--app-border);
-  padding: 7px 14px;
+  padding: 9px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-size: 11px;
+  flex-wrap: wrap;
 }
 
 .ribbon-status {
@@ -333,9 +366,8 @@ html[data-compact="true"] select {
   color: var(--text-main);
   font-weight: 600;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1 1 180px;
+  line-height: 1.35;
 }
 
 .live-dot {
@@ -348,29 +380,199 @@ html[data-compact="true"] select {
   animation: pulseLive 1.4s infinite;
 }
 
-.countdown-chip {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #f59e0b;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 8px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.ribbon-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.16s ease;
+}
+
+.ribbon-btn:active {
+  transform: scale(0.95);
+}
+
+.ribbon-btn-call {
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.42);
+  color: #60a5fa;
+}
+
+.ribbon-btn-wa {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+html[data-theme="light"] .ribbon-btn-call {
+  color: #2563eb;
+}
+
+html[data-theme="light"] .ribbon-btn-wa {
+  color: #059669;
+}
+
+/* ANNOUNCEMENT BANNER (LOGIN SCREEN ONLY) */
+.announcement-card {
+  display: none;
+  background: var(--app-surface);
+  border: 1px solid rgba(249, 115, 22, 0.38);
+  border-radius: 18px;
+  padding: 11px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  animation: appFadeUp 0.25s var(--ease-app);
+  overflow: hidden;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.announcement-card.active {
+  display: block;
+}
+
+.announcement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.announcement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: #fb923c;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .announcement-badge {
+  color: #ea580c;
+}
+
+.announcement-poster-wrap {
+  display: none;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-surface-2);
+}
+
+.announcement-poster-wrap.active {
+  display: block;
+}
+
+.announcement-poster-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 24vh;
+  object-fit: cover;
+  display: block;
+}
+
+.btn.announcement-link-btn {
+  display: none;
+  margin-top: 9px;
+  min-height: 38px;
+  font-size: 11.5px;
+  border-radius: 10px;
+}
+
+.btn.announcement-link-btn.active {
+  display: inline-flex;
+}
+
+/* COMPACT LOGIN CARD WHEN ANNOUNCEMENT IS ACTIVE */
+#loginCard {
+  transition: padding 0.22s ease, border-radius 0.22s ease;
+  flex-shrink: 0;
+}
+
+#loginCard.login-compact {
+  padding: 12px 13px;
+  border-radius: 16px;
+}
+
+#loginCard.login-compact .hero-banner {
+  padding: 9px 11px;
+  border-radius: 12px;
+  margin-bottom: 9px;
+}
+
+#loginCard.login-compact .hero-badge {
+  font-size: 9px;
+  padding: 3px 8px;
+  margin-bottom: 4px;
+}
+
+#loginCard.login-compact .hero-banner h2 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+#loginCard.login-compact .hero-banner p {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+#loginCard.login-compact .field {
+  margin-bottom: 8px;
+}
+
+#loginCard.login-compact label {
+  font-size: 10.5px;
+  margin-bottom: 4px;
+}
+
+#loginCard.login-compact .code-input-wrap input {
+  height: 40px;
+  font-size: 12.5px;
+}
+
+#loginCard.login-compact .btn {
+  min-height: 40px;
+  font-size: 12px;
+  border-radius: 11px;
+}
+
+#loginCard.login-compact .info-note {
+  padding: 7px 10px;
+  font-size: 10px;
+  margin-top: 9px;
+  line-height: 1.35;
 }
 
 /* MAIN SCROLLABLE APP BODY */
 .app-content {
   flex: 1;
-  padding: 16px 14px 28px;
+  padding: calc(118px + var(--safe-top)) 14px 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .app-content.is-logged-in {
+  padding-top: calc(74px + var(--safe-top));
   padding-bottom: calc(92px + var(--safe-bottom));
 }
 
@@ -1628,7 +1830,7 @@ html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
 </style>
 </head>
 
-<body>
+<body class="login-locked">
 
 <!-- GLOBAL APP TOAST -->
 <div class="app-toast" id="appToast" role="status" aria-live="polite">
@@ -1638,30 +1840,36 @@ html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
 
 <div class="app-shell">
 
-  <!-- TOP APP BAR -->
-  <header class="app-topbar">
-    <div class="app-brand">
-      <div class="app-icon-wrap">
-        <img src="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9" alt="DJ eSports App Icon">
+  <!-- FIXED HEADER (TOP BAR + LIVE RIBBON STAY LOCKED AT TOP) -->
+  <div class="app-fixed-header">
+    <!-- TOP APP BAR -->
+    <header class="app-topbar">
+      <div class="app-brand">
+        <div class="app-icon-wrap">
+          <img src="https://pvtbro.carrd.co/assets/images/image02.jpg?v=a95da8b9" alt="DJ eSports App Icon">
+        </div>
+        <div class="app-title-group">
+          <h1>DJ ESPORTS <span class="verified-tick">✓</span></h1>
+          <div class="app-subtitle" data-i18n="portalDesc">Official Squad Slot App</div>
+        </div>
       </div>
-      <div class="app-title-group">
-        <h1>DJ ESPORTS <span class="verified-tick">✓</span></h1>
-        <div class="app-subtitle" data-i18n="portalDesc">Official Squad Slot App</div>
+
+      <div class="topbar-pills">
+        <button class="icon-chip-btn" id="langToggleBtn" type="button">🌐 हिंदी</button>
+      </div>
+    </header>
+
+    <!-- BOOKING CODE CONTACT RIBBON -->
+    <div class="app-live-ribbon" id="bookingContactRibbon">
+      <div class="ribbon-status">
+        <span class="live-dot"></span>
+        <span id="noticeText">Message on WhatsApp to get your Booking Code</span>
+      </div>
+      <div class="ribbon-actions">
+        <a class="ribbon-btn ribbon-btn-call" href="tel:+919034165729">📞 Call</a>
+        <a class="ribbon-btn ribbon-btn-wa" href="https://api.whatsapp.com/send?phone=919034165729&text=Hello%20DJ%20ESPORTS%2C%20I%20need%20a%20Booking%20Code." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
       </div>
     </div>
-
-    <div class="topbar-pills">
-      <button class="icon-chip-btn" id="langToggleBtn" type="button">🌐 हिंदी</button>
-    </div>
-  </header>
-
-  <!-- LIVE STATUS & COUNTDOWN RIBBON -->
-  <div class="app-live-ribbon">
-    <div class="ribbon-status">
-      <span class="live-dot"></span>
-      <span id="noticeText">Booking Code required to unlock registration</span>
-    </div>
-    <span class="countdown-chip" id="countdownTimer">⏳ 00h : 00m : 00s</span>
   </div>
 
   <!-- MAIN SCROLLABLE CONTENT -->
@@ -1832,6 +2040,25 @@ html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
       </div>
 
       <button type="button" class="btn btn-ghost" id="closeSettingsBtn" style="margin-top:0;">← Back to App</button>
+    </section>
+
+    <!-- LIVE ANNOUNCEMENT BANNER (LOGIN SCREEN ONLY - GOOGLE SHEET SYNCED) -->
+    <section class="announcement-card" id="announcementBanner" aria-label="Official Announcement">
+      <div class="announcement-head">
+        <span class="announcement-badge">📢 Announcement</span>
+        <span class="tag-pill" style="background:rgba(249,115,22,0.14); border-color:rgba(249,115,22,0.35); color:#fb923c;">LIVE</span>
+      </div>
+
+      <div class="announcement-poster-wrap" id="announcementPosterWrap">
+        <img id="announcementPosterImg" src="" alt="Official Announcement Poster">
+      </div>
+
+      <a class="btn btn-saffron announcement-link-btn" id="announcementLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="openAnnouncementLink">OPEN ANNOUNCEMENT LINK</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
     </section>
 
     <!-- LOGIN GATE VIEW -->
@@ -2322,6 +2549,7 @@ const ADMIN_WHATSAPP = "919034165729";
 const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1kLeQRiNJh1mOtOEUwmZpTzst-7o4OTqmITFf5GtEsVg/export?format=csv";
 const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1yU_X1vsQuCpJ0RMzw9V6PU83NGSzobf1yg_qE3Im6K8/export?format=csv";
 const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1gnIBWo70d4KsviyLGTc6CS7xlErI1QsBOa1vxmo14gk/export?format=csv";
+const ANNOUNCEMENT_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/16jgPXEWUN00Ex1Bjbt8kZ0H9QPGp_2BF4ay3pKB1Fdc/export?format=csv";
 const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 
 let verifiedBookingCode = "";
@@ -2329,6 +2557,7 @@ let generatedWhatsappMessage = "";
 let lastFormScreen = "details";
 let isFetchingSlots = false;
 let isFetchingQr = false;
+let isFetchingAnnouncement = false;
 let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
 let allottedTeamNamesSet = new Set();
@@ -2365,6 +2594,7 @@ const i18nDict = {
   en: {
     langBtn: "🌐 हिंदी",
     portalDesc: "Official Squad Slot App",
+    openAnnouncementLink: "OPEN ANNOUNCEMENT LINK",
     restrictedTitle: "Squad Registration Gate",
     restrictedDesc: "Enter the official <strong>Booking Code</strong> issued by DJ ESPORTS desk to unlock your squad slot form.",
     bookingCodeLabel: "Official Booking Code",
@@ -2389,6 +2619,7 @@ const i18nDict = {
   hi: {
     langBtn: "🌐 EN",
     portalDesc: "आधिकारिक स्क्वाड स्लॉट ऐप",
+    openAnnouncementLink: "लिंक खोलें",
     restrictedTitle: "स्क्वाड पंजीकरण द्वार",
     restrictedDesc: "स्क्वाड फॉर्म खोलने के लिए DJ ESPORTS द्वारा जारी आधिकारिक <strong>बुकिंग कोड</strong> दर्ज करें।",
     bookingCodeLabel: "आधिकारिक बुकिंग कोड",
@@ -2419,6 +2650,12 @@ const appToastText = document.getElementById("appToastText");
 
 const appContent = document.getElementById("appContent");
 const appBottomNav = document.getElementById("appBottomNav");
+const announcementBanner = document.getElementById("announcementBanner");
+const announcementPosterWrap = document.getElementById("announcementPosterWrap");
+const announcementPosterImg = document.getElementById("announcementPosterImg");
+const announcementLinkBtn = document.getElementById("announcementLinkBtn");
+let hasActiveAnnouncement = false;
+
 const loginCard = document.getElementById("loginCard");
 const portalWrapper = document.getElementById("portalWrapper");
 const trackStatusCard = document.getElementById("trackStatusCard");
@@ -2438,6 +2675,7 @@ const navSettingsBtn = document.getElementById("navSettingsBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
 const noticeText = document.getElementById("noticeText");
+const bookingContactRibbon = document.getElementById("bookingContactRibbon");
 const activeCodeBadge = document.getElementById("activeCodeBadge");
 const openSlotPickerBtn = document.getElementById("openSlotPickerBtn");
 const slotSelectorValue = document.getElementById("slotSelectorValue");
@@ -2786,6 +3024,16 @@ function syncBodyScrollLock() {
   document.body.classList.toggle("modal-open", anyOverlayOpen);
 }
 
+// HELPER: SHOW/HIDE ANNOUNCEMENT, TOGGLE COMPACT LOGIN & LOCK SCROLL ON LOGIN SCREEN
+function syncAnnouncementVisibility() {
+  const isLoginVisible = loginCard.style.display !== "none" && !verifiedBookingCode;
+  const shouldShow = Boolean(isLoginVisible && hasActiveAnnouncement);
+  announcementBanner.classList.toggle("active", shouldShow);
+  loginCard.classList.toggle("login-compact", shouldShow);
+  document.body.classList.toggle("login-locked", isLoginVisible);
+  document.documentElement.classList.toggle("login-locked", isLoginVisible);
+}
+
 // OPEN / CLOSE SETTINGS VIEW
 function openSettingsView() {
   closeAllOverlays();
@@ -2794,6 +3042,7 @@ function openSettingsView() {
   loginCard.style.display = "none";
   portalWrapper.style.display = "none";
   appContent.classList.remove("auth-centered");
+  syncAnnouncementVisibility();
   setBottomNavActive("navSettingsBtn");
   playFeedback("tap");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2813,6 +3062,7 @@ function closeSettingsView() {
     appContent.classList.add("auth-centered");
     setBottomNavActive("navHomeBtn");
   }
+  syncAnnouncementVisibility();
 }
 
 navSettingsBtn.addEventListener("click", () => {
@@ -2845,7 +3095,7 @@ async function fetchWithRetry(url, timeoutMs = 8000, retries = 1) {
   }
 }
 
-// LIVE QR CODE SYNC FROM GOOGLE SHEET
+// NORMALIZE IMAGE URL (SUPPORTS GOOGLE DRIVE LINKS & DIRECT URLS)
 function normalizeQrSource(rawValue) {
   const val = String(rawValue || "").trim();
   if (!val) return "";
@@ -2873,6 +3123,94 @@ function normalizeQrSource(rawValue) {
   }
 
   return "";
+}
+
+// LIVE ANNOUNCEMENT SYNC FROM GOOGLE SHEET (LOGIN SCREEN ONLY)
+async function loadAnnouncementFromSheet() {
+  if (isFetchingAnnouncement) return;
+  isFetchingAnnouncement = true;
+
+  try {
+    const url = ANNOUNCEMENT_SHEET_API_URL + "&_t=" + Date.now();
+    const csvText = await fetchWithRetry(url, 8000, 1);
+    const rows = parseCSVRows(csvText);
+
+    if (!rows || rows.length === 0) {
+      hasActiveAnnouncement = false;
+      syncAnnouncementVisibility();
+      return;
+    }
+
+    const firstRowLower = rows[0].map(h => (h || "").trim().toLowerCase());
+    const hasHeader = firstRowLower.some(h => h.includes("poster") || h.includes("link") || h.includes("image") || h.includes("url"));
+    const startIdx = hasHeader ? 1 : 0;
+
+    let posterColIdx = 0;
+    let linkColIdx = 1;
+    if (hasHeader) {
+      const pIdx = firstRowLower.findIndex(h => h.includes("poster") || h.includes("image"));
+      const lIdx = firstRowLower.findIndex(h => h.includes("link") || h.includes("url"));
+      if (pIdx !== -1) posterColIdx = pIdx;
+      if (lIdx !== -1) linkColIdx = lIdx;
+    }
+
+    let rawPoster = "";
+    let rawLink = "";
+
+    for (let i = startIdx; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || r.length === 0) continue;
+      const pVal = (r[posterColIdx] || "").trim();
+      const lVal = (r[linkColIdx] || "").trim();
+      if (!rawPoster && pVal) rawPoster = pVal;
+      if (!rawLink && lVal) rawLink = lVal;
+      if (rawPoster && rawLink) break;
+    }
+
+    const finalPosterUrl = rawPoster ? normalizeQrSource(rawPoster) : "";
+    let finalLinkUrl = "";
+    if (rawLink) {
+      if (/^https?:\/\//i.test(rawLink)) {
+        finalLinkUrl = rawLink;
+      } else if (/^www\./i.test(rawLink)) {
+        finalLinkUrl = "https://" + rawLink;
+      }
+    }
+
+    const hasPoster = Boolean(finalPosterUrl);
+    const hasLink = Boolean(finalLinkUrl);
+
+    if (hasPoster) {
+      announcementPosterImg.onerror = () => {
+        announcementPosterWrap.classList.remove("active");
+        if (!hasLink) {
+          hasActiveAnnouncement = false;
+          syncAnnouncementVisibility();
+        }
+      };
+      announcementPosterImg.src = finalPosterUrl;
+      announcementPosterWrap.classList.add("active");
+    } else {
+      announcementPosterImg.removeAttribute("src");
+      announcementPosterWrap.classList.remove("active");
+    }
+
+    if (hasLink) {
+      announcementLinkBtn.setAttribute("href", finalLinkUrl);
+      announcementLinkBtn.classList.add("active");
+    } else {
+      announcementLinkBtn.setAttribute("href", "#");
+      announcementLinkBtn.classList.remove("active");
+    }
+
+    hasActiveAnnouncement = hasPoster || hasLink;
+    syncAnnouncementVisibility();
+  } catch (err) {
+    hasActiveAnnouncement = false;
+    syncAnnouncementVisibility();
+  } finally {
+    isFetchingAnnouncement = false;
+  }
 }
 
 function setQrImages(url) {
@@ -3022,6 +3360,7 @@ function openTrackView() {
   loginCard.style.display = "none";
   portalWrapper.style.display = "none";
   appContent.classList.remove("auth-centered");
+  syncAnnouncementVisibility();
   setBottomNavActive("openTrackBtn");
   playFeedback("tap");
   trackQueryInput.focus();
@@ -3042,6 +3381,7 @@ function closeTrackView() {
     appContent.classList.add("auth-centered");
     setBottomNavActive("navHomeBtn");
   }
+  syncAnnouncementVisibility();
 }
 
 openTrackBtn.addEventListener("click", () => {
@@ -3062,6 +3402,7 @@ navHomeBtn.addEventListener("click", () => {
     loginCard.style.display = "block";
     portalWrapper.style.display = "none";
     appContent.classList.add("auth-centered");
+    syncAnnouncementVisibility();
   }
   setBottomNavActive("navHomeBtn");
   playFeedback("tap");
@@ -3278,20 +3619,6 @@ rulesModal.addEventListener("click", (e) => {
   }
 });
 
-// LIVE DAILY COUNTDOWN TIMER
-function updateCountdown() {
-  const now = new Date();
-  const end = new Date();
-  end.setHours(23, 59, 59, 999);
-  const diff = Math.max(0, end - now);
-  const hrs = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, "0");
-  const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
-  const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-  document.getElementById("countdownTimer").textContent = `⏳ ${hrs}h : ${mins}m : ${secs}s`;
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
 // SLOT SELECTION LOGIC
 function selectPreferredSlot(slotNum) {
   if (slotNum !== null && occupiedSlotsSet.has(slotNum)) {
@@ -3395,6 +3722,7 @@ function showScreen(name) {
   portalWrapper.style.display = "flex";
   loginCard.style.display = "none";
   appContent.classList.remove("auth-centered");
+  syncAnnouncementVisibility();
 
   Object.values(screens).forEach(screen => screen.classList.remove("active"));
   if (screens[name]) {
@@ -3491,9 +3819,10 @@ function unlockPortal(code) {
   appBottomNav.classList.add("visible");
   appContent.classList.remove("auth-centered");
   appContent.classList.add("is-logged-in");
+  syncAnnouncementVisibility();
 
   activeCodeBadge.textContent = "✓ Code: " + code;
-  noticeText.textContent = "Slots allotted First-Come, First-Served after UTR check.";
+  if (bookingContactRibbon) bookingContactRibbon.style.display = "none";
 
   if (appSettings.defaultTier) {
     tournamentTierSelect.value = appSettings.defaultTier;
@@ -3529,6 +3858,8 @@ function lockPortal() {
   appContent.classList.add("auth-centered");
   loginCard.style.display = "block";
   bookingCodeInput.value = "";
+  syncAnnouncementVisibility();
+  loadAnnouncementFromSheet();
   
   // Reset form & payment states cleanly on logout
   draftFieldIds.forEach(id => {
@@ -3548,7 +3879,8 @@ function lockPortal() {
   setAlert(loginAlert, "", "");
   setAlert(formAlert, "", "");
   setAlert(paymentAlert, "", "");
-  noticeText.textContent = "Booking Code required to unlock registration";
+  if (bookingContactRibbon) bookingContactRibbon.style.display = "flex";
+  noticeText.textContent = "Message on WhatsApp to get your Booking Code";
 }
 
 loginForm.addEventListener("submit", async function (e) {
@@ -4293,6 +4625,7 @@ openSlotsBtn.addEventListener("click", () => {
   if (!verifiedBookingCode) {
     loginCard.style.display = "block";
     portalWrapper.style.display = "none";
+    syncAnnouncementVisibility();
     setBottomNavActive("navHomeBtn");
     setAlert(loginAlert, "error", "Enter your Booking Code first to view & select live slots.");
     bookingCodeInput.focus();
@@ -4325,6 +4658,9 @@ syncTierUI();
 const savedCode = sessionStorage.getItem("dj_verified_code") || (appSettings.rememberCode ? localStorage.getItem("dj_saved_code_persist") : "");
 if (savedCode) {
   unlockPortal(savedCode);
+} else {
+  syncAnnouncementVisibility();
+  loadAnnouncementFromSheet();
 }
 </script>
 
