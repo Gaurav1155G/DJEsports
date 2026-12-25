@@ -3238,6 +3238,8 @@ let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
 let allottedTeamNamesSet = new Set();
 let autoSyncIntervalId = null;
+let codeWatchIntervalId = null;
+let isCheckingBookingCode = false;
 let toastTimeoutId = null;
 
 let applicationId = sessionStorage.getItem("dj_app_id") || ("DJE-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
@@ -3556,6 +3558,84 @@ function manageAutoSyncTimer() {
   }
 }
 
+// ==========================================
+// AUTO-LOGOUT: LIVE BOOKING CODE WATCHER
+// ==========================================
+async function fetchValidBookingCodesSet() {
+  const url = LOGIN_CODES_API_URL + "&_t=" + Date.now();
+  const csvText = await fetchWithRetry(url, 8000, 1);
+  const rows = parseCSVRows(csvText);
+
+  const validCodes = new Set();
+  const ignoredHeaders = new Set(["code", "booking code", "booking_code", "codes", "sr no", "s.no", "slot"]);
+
+  for (let i = 0; i < rows.length; i++) {
+    for (let c = 0; c < Math.min(rows[i].length, 3); c++) {
+      const cell = (rows[i][c] || "").trim().toLowerCase();
+      if (cell && !ignoredHeaders.has(cell)) {
+        validCodes.add(cell);
+      }
+    }
+  }
+  return validCodes;
+}
+
+async function checkActiveBookingCodeValidity(codeToCheck) {
+  const targetCode = (codeToCheck || verifiedBookingCode || "").trim();
+  if (!targetCode || isCheckingBookingCode) return true;
+
+  isCheckingBookingCode = true;
+  try {
+    const validCodes = await fetchValidBookingCodesSet();
+    if (!validCodes.has(targetCode.toLowerCase())) {
+      // Booking code was changed or removed from Google Sheet -> Auto Logout
+      if (verifiedBookingCode) {
+        lockPortal();
+      } else {
+        sessionStorage.removeItem("dj_verified_code");
+        localStorage.removeItem("dj_saved_code_persist");
+        syncAnnouncementVisibility();
+        loadAnnouncementFromSheet();
+      }
+      playFeedback("error");
+      showToast("Booking Code changed! Auto logged out.", "error", "🔒");
+      setAlert(loginAlert, "error", "⚠️ Your Booking Code was changed or removed from the Google Sheet. You have been auto-logged out. Please enter the new Booking Code.");
+      return false;
+    }
+    return true;
+  } catch (err) {
+    // Ignore transient network errors so user isn't kicked out when offline
+    return true;
+  } finally {
+    isCheckingBookingCode = false;
+  }
+}
+
+function startBookingCodeWatcher() {
+  stopBookingCodeWatcher();
+  if (!verifiedBookingCode) return;
+  // Check immediately, then every 15 seconds
+  codeWatchIntervalId = setInterval(() => {
+    if (verifiedBookingCode) {
+      checkActiveBookingCodeValidity(verifiedBookingCode);
+    }
+  }, 15000);
+}
+
+function stopBookingCodeWatcher() {
+  if (codeWatchIntervalId) {
+    clearInterval(codeWatchIntervalId);
+    codeWatchIntervalId = null;
+  }
+}
+
+// Re-check booking code when user switches back to the app tab
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && verifiedBookingCode) {
+    checkActiveBookingCodeValidity(verifiedBookingCode);
+  }
+});
+
 function applyAppSettings() {
   document.documentElement.setAttribute("data-theme", appSettings.theme || "dark");
   document.documentElement.setAttribute("data-compact", appSettings.compactMode ? "true" : "false");
@@ -3658,7 +3738,9 @@ document.getElementById("settingsCopyRosterBtn").addEventListener("click", () =>
 
 document.getElementById("settingsForceSyncBtn").addEventListener("click", async () => {
   playFeedback("tap");
-  showToast("Force syncing Slots & Payment QR...", "info", "🔄");
+  showToast("Force syncing Slots, QR & Booking Code...", "info", "🔄");
+  const isCodeValid = await checkActiveBookingCodeValidity(verifiedBookingCode);
+  if (!isCodeValid) return;
   await Promise.all([loadSlots(true), loadPaymentQrFromSheet()]);
   playFeedback("success");
   showToast("Live Slots & QR synced!", "success", "✓");
@@ -4918,6 +5000,7 @@ function unlockPortal(code) {
   restoreDraftForm();
   checkSavedReceiptRecovery();
   manageAutoSyncTimer();
+  startBookingCodeWatcher();
   showScreen("details");
   loadSlots();
   loadPaymentQrFromSheet();
@@ -4929,6 +5012,7 @@ function lockPortal() {
   sessionStorage.removeItem("dj_verified_code");
   localStorage.removeItem("dj_saved_code_persist");
 
+  stopBookingCodeWatcher();
   if (autoSyncIntervalId) {
     clearInterval(autoSyncIntervalId);
     autoSyncIntervalId = null;
@@ -4990,21 +5074,7 @@ loginForm.addEventListener("submit", async function (e) {
   setAlert(loginAlert, "loading", "Verifying Booking Code with official server...");
 
   try {
-    const url = LOGIN_CODES_API_URL + "&_t=" + Date.now();
-    const csvText = await fetchWithRetry(url, 8000, 1);
-    const rows = parseCSVRows(csvText);
-
-    const validCodes = new Set();
-    const ignoredHeaders = new Set(["code", "booking code", "booking_code", "codes", "sr no", "s.no", "slot"]);
-
-    for (let i = 0; i < rows.length; i++) {
-      for (let c = 0; c < Math.min(rows[i].length, 3); c++) {
-        const cell = (rows[i][c] || "").trim().toLowerCase();
-        if (cell && !ignoredHeaders.has(cell)) {
-          validCodes.add(cell);
-        }
-      }
-    }
+    const validCodes = await fetchValidBookingCodesSet();
 
     if (validCodes.has(enteredCode.toLowerCase())) {
       setAlert(loginAlert, "success", "✓ Code Verified! Unlocking app...");
@@ -5132,9 +5202,12 @@ function getDetails() {
   };
 }
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", async function (e) {
   e.preventDefault();
   setAlert(formAlert, "", "");
+
+  const isStillValid = await checkActiveBookingCodeValidity(verifiedBookingCode);
+  if (!isStillValid) return;
 
   const requiredIds = ["teamName", "whatsappNumber", "player1"];
   if (selectedTeamMode === "Duo") requiredIds.push("player2");
@@ -5229,7 +5302,10 @@ function populateSummarySheet(d) {
   document.getElementById("summaryUtr").textContent = d.utr + " (✓ Declared)";
 }
 
-continueBooking.addEventListener("click", function () {
+continueBooking.addEventListener("click", async function () {
+  const isStillValid = await checkActiveBookingCodeValidity(verifiedBookingCode);
+  if (!isStillValid) return;
+
   const d = getDetails();
   if (!/^[0-9]{12}$/.test(d.utr)) {
     utrInput.classList.add("input-error", "shake");
@@ -5761,6 +5837,7 @@ syncTierUI();
 const savedCode = sessionStorage.getItem("dj_verified_code") || (appSettings.rememberCode ? localStorage.getItem("dj_saved_code_persist") : "");
 if (savedCode) {
   unlockPortal(savedCode);
+  checkActiveBookingCodeValidity(savedCode);
 } else {
   syncAnnouncementVisibility();
   loadAnnouncementFromSheet();
