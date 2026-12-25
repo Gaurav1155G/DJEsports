@@ -34,6 +34,8 @@
   --green-bg: rgba(16, 185, 129, 0.14);
   --amber: #f59e0b;
   --amber-bg: rgba(245, 158, 11, 0.14);
+  --gold: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.25);
   --red: #ef4444;
   --red-bg: rgba(239, 68, 68, 0.14);
   --text-main: #f8fafc;
@@ -340,6 +342,18 @@ html[data-compact="true"] select {
 .icon-chip-btn:active { transform: scale(0.95); }
 .icon-chip-btn:hover { background: var(--app-surface-3); }
 
+.icon-chip-btn.lb-chip {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.12));
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+}
+
+html[data-theme="light"] .icon-chip-btn.lb-chip {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #b45309;
+}
+
 .icon-chip-btn.idp-chip {
   background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(59, 130, 246, 0.18));
   border-color: rgba(249, 115, 22, 0.5);
@@ -357,6 +371,375 @@ html[data-theme="light"] .icon-chip-btn.idp-chip {
   border-color: rgba(239, 68, 68, 0.38);
   color: #ef4444;
   display: none;
+}
+
+/* LEADERBOARD STYLES (PROFESSIONAL FULL SCREEN & PODIUM) */
+#leaderboardCard {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  max-width: 480px;
+  width: 100%;
+  height: 100dvh;
+  margin: 0 auto;
+  border-radius: 0;
+  border: none;
+  background-color: var(--app-bg);
+  background-image: radial-gradient(circle at 50% -10%, rgba(251, 191, 36, 0.14), transparent 45%);
+  padding: calc(14px + var(--safe-top)) 14px calc(16px + var(--safe-bottom));
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+html[data-theme="light"] #leaderboardCard {
+  background-color: var(--app-bg);
+  background-image: radial-gradient(circle at 50% -10%, rgba(251, 191, 36, 0.18), transparent 45%);
+}
+
+#leaderboardCard.lb-fullscreen-active {
+  display: flex !important;
+  animation: appFadeUp 0.24s var(--ease-app);
+}
+
+.lb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--app-border);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.lb-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lb-trophy-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.1));
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.22);
+}
+
+.lb-topbar-title h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.lb-topbar-title small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.lb-close-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border-strong);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.16s ease;
+}
+
+.lb-close-chip:active { transform: scale(0.92); }
+.lb-close-chip:hover { background: var(--app-surface-3); }
+
+/* TOP 3 PODIUM SHOWCASE */
+.lb-podium {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.podium-slot {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  padding: 10px 6px 9px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.podium-slot.p1 {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.24), var(--app-surface) 72%);
+  border-color: rgba(251, 191, 36, 0.72);
+  padding: 13px 8px 11px;
+  box-shadow: 0 10px 26px rgba(251, 191, 36, 0.22);
+}
+
+.podium-slot.p2 {
+  background: linear-gradient(180deg, rgba(203, 213, 225, 0.18), var(--app-surface) 75%);
+  border-color: rgba(203, 213, 225, 0.45);
+}
+
+.podium-slot.p3 {
+  background: linear-gradient(180deg, rgba(251, 146, 60, 0.18), var(--app-surface) 75%);
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+.podium-crown {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.podium-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.p1 .podium-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
+}
+
+.p2 .podium-avatar {
+  background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+}
+
+.p3 .podium-avatar {
+  background: linear-gradient(135deg, #fed7aa, #ea580c);
+  color: #fff;
+}
+
+.podium-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-main);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p1 .podium-name {
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+html[data-theme="light"] .p1 .podium-name {
+  color: #b45309;
+}
+
+.podium-stats {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.podium-stats strong {
+  color: var(--text-main);
+}
+
+#leaderboardCard .lb-card-wrap {
+  flex: 1;
+  max-height: none;
+  overflow-y: auto;
+  margin: 0 auto 10px;
+  width: 96%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.lb-card-wrap {
+  border: 1px solid var(--app-border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--app-surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-table thead th {
+  background: var(--app-surface-3);
+  color: #fbbf24;
+  padding: 9px 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--app-border-strong);
+}
+
+.lb-table thead th.center,
+.lb-table tbody td.center,
+.lb-table thead th.right,
+.lb-table tbody td.right {
+  text-align: center;
+}
+
+.lb-table tbody tr {
+  border-top: 1px solid var(--app-border);
+  transition: background 0.15s ease;
+}
+
+.lb-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.lb-table tbody td {
+  padding: 8px 7px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+}
+
+/* TOP 3 GOLD RANK HIGHLIGHT */
+.lb-table tbody tr.rank-gold {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.05));
+  border-top: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+html[data-theme="light"] .lb-table tbody tr.rank-gold {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(254, 243, 199, 0.55));
+}
+
+.lb-table tbody tr.rank-gold td {
+  color: #fbbf24;
+  font-weight: 900;
+}
+
+html[data-theme="light"] .lb-table tbody tr.rank-gold td {
+  color: #b45309;
+}
+
+.lb-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 25px;
+  padding: 0 7px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--app-surface-2);
+  color: var(--text-sub);
+  border: 1px solid var(--app-border-strong);
+}
+
+.lb-rank-badge.gold {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #111827;
+  border-color: #fde68a;
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.4);
+}
+
+.lb-player-name {
+  word-break: break-word;
+  font-size: 12.5px;
+}
+
+.lb-stat-pill {
+  display: inline-block;
+  min-width: auto;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.rank-gold .lb-stat-pill {
+  background: transparent;
+  color: #fbbf24;
+  border: none;
+}
+
+html[data-theme="light"] .rank-gold .lb-stat-pill {
+  color: #92400e;
+  border: none;
+}
+
+.lb-search-row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.lb-search-row input {
+  flex: 1;
+  height: 40px;
+  font-size: 12px;
+  padding-left: 38px !important;
+  border-radius: 12px;
+}
+
+.lb-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.lb-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lb-footer-actions .btn {
+  margin-top: 0;
+  min-height: 42px;
+  font-size: 11.5px;
+  border-radius: 12px;
 }
 
 /* LIVE TICKER / BOOKING CODE CONTACT RIBBON */
@@ -2014,6 +2397,7 @@ html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
       </div>
 
       <div class="topbar-pills">
+        <button class="icon-chip-btn lb-chip" id="openLeaderboardBtn" type="button">🏆 Top Rank</button>
         <button class="icon-chip-btn idp-chip" id="openIdpBtn" type="button">🔑 IDP</button>
       </div>
     </header>
@@ -2033,6 +2417,63 @@ html:not([data-theme="light"]) .status-pill-bar { color: #fcd34d; }
 
   <!-- MAIN SCROLLABLE CONTENT -->
   <main class="app-content auth-centered" id="appContent">
+
+    <!-- LIVE LEADERBOARD VIEW (FULL SCREEN - TOP 10) -->
+    <section class="app-card" id="leaderboardCard" style="display:none;">
+      <div class="lb-topbar">
+        <div class="lb-topbar-title">
+          <div class="lb-trophy-icon">🏆</div>
+          <div>
+            <h2>Top 10 Leaderboard</h2>
+            <small>Live Standings · Top 3 Gold Rank</small>
+          </div>
+        </div>
+        <span class="tag-pill" style="background:rgba(251,191,36,0.14); border-color:rgba(251,191,36,0.45); color:#fbbf24;">10 PLAYERS</span>
+      </div>
+
+      <!-- TOP 3 PODIUM SHOWCASE (Hidden for simple clean table view) -->
+      <div class="lb-podium" id="lbPodium" style="display:none;"></div>
+
+      <div class="lb-search-row">
+        <span class="lb-search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input type="text" id="lbSearchInput" placeholder="Search player name or rank...">
+      </div>
+
+      <div class="lb-card-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th style="width:76px;">🏆 Rank</th>
+              <th>Player Name</th>
+              <th class="center" style="width:86px;">Total Wins</th>
+              <th class="right" style="width:80px;">Total Kills</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardList">
+            <tr>
+              <td colspan="4" style="text-align:center; padding:22px; color:var(--text-sub);">Syncing leaderboard...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slot-message" id="lbStatusMessage" style="margin-bottom:10px; flex-shrink:0;">Fetching live rankings from Google Sheet...</div>
+
+      <div class="lb-footer-actions">
+        <button type="button" class="btn btn-saffron" id="refreshLeaderboardBtn">
+          <svg id="lbRefreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span id="lbRefreshBtnText">REFRESH</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="closeLeaderboardBtn">← BACK</button>
+      </div>
+    </section>
 
     <!-- IDP (ROOM ID & PASSWORD) ACCESS VIEW -->
     <section class="app-card" id="idpCard" style="display:none;">
@@ -2782,6 +3223,7 @@ const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1yU_X1vsQuCpJ0RMzw9
 const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1gnIBWo70d4KsviyLGTc6CS7xlErI1QsBOa1vxmo14gk/export?format=csv";
 const ANNOUNCEMENT_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/16jgPXEWUN00Ex1Bjbt8kZ0H9QPGp_2BF4ay3pKB1Fdc/export?format=csv";
 const IDP_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1JAcJjihv6lV9jy7DHcPrCoREPedcZ_iYC2a_Zh16uqc/export?format=csv";
+const LEADERBOARD_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/16Cfi712A3L9r6bLI8J22g1EkIkCJ0lxv0XTNQ9Ekxh0/export?format=csv";
 const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 
 let verifiedBookingCode = "";
@@ -2790,6 +3232,8 @@ let lastFormScreen = "details";
 let isFetchingSlots = false;
 let isFetchingQr = false;
 let isFetchingAnnouncement = false;
+let isFetchingLeaderboard = false;
+let cachedLeaderboardItems = [];
 let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
 let allottedTeamNamesSet = new Set();
@@ -2838,6 +3282,18 @@ const portalWrapper = document.getElementById("portalWrapper");
 const trackStatusCard = document.getElementById("trackStatusCard");
 const settingsCard = document.getElementById("settingsCard");
 const idpCard = document.getElementById("idpCard");
+const leaderboardCard = document.getElementById("leaderboardCard");
+
+const openLeaderboardBtn = document.getElementById("openLeaderboardBtn");
+const closeLeaderboardBtn = document.getElementById("closeLeaderboardBtn");
+const closeLeaderboardTopBtn = document.getElementById("closeLeaderboardTopBtn");
+const lbPodium = document.getElementById("lbPodium");
+const refreshLeaderboardBtn = document.getElementById("refreshLeaderboardBtn");
+const lbRefreshIcon = document.getElementById("lbRefreshIcon");
+const lbRefreshBtnText = document.getElementById("lbRefreshBtnText");
+const leaderboardList = document.getElementById("leaderboardList");
+const lbStatusMessage = document.getElementById("lbStatusMessage");
+const lbSearchInput = document.getElementById("lbSearchInput");
 
 const openIdpBtn = document.getElementById("openIdpBtn");
 const closeIdpBtn = document.getElementById("closeIdpBtn");
@@ -3279,10 +3735,246 @@ function syncAnnouncementVisibility() {
 }
 
 // ==========================================
+// LIVE LEADERBOARD CONTROLLER (FULL SCREEN TOP 10)
+// ==========================================
+function openLeaderboardView() {
+  closeAllOverlays();
+  const fixedHeader = document.querySelector(".app-fixed-header");
+  if (fixedHeader) fixedHeader.style.display = "none";
+  idpCard.style.display = "none";
+  settingsCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+  loginCard.style.display = "none";
+  portalWrapper.style.display = "none";
+  leaderboardCard.classList.add("lb-fullscreen-active");
+  document.body.classList.add("modal-open");
+  appContent.classList.remove("auth-centered");
+  syncAnnouncementVisibility();
+  setBottomNavActive(null);
+  playFeedback("tap");
+  loadLeaderboardFromSheet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeLeaderboardView() {
+  const fixedHeader = document.querySelector(".app-fixed-header");
+  if (fixedHeader) fixedHeader.style.display = "";
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  document.body.classList.remove("modal-open");
+  idpCard.style.display = "none";
+  settingsCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+  if (verifiedBookingCode) {
+    portalWrapper.style.display = "flex";
+    loginCard.style.display = "none";
+    appContent.classList.remove("auth-centered");
+    setBottomNavActive(screens.slots.classList.contains("active") ? "openSlots" : "navHomeBtn");
+  } else {
+    loginCard.style.display = "block";
+    portalWrapper.style.display = "none";
+    appContent.classList.add("auth-centered");
+    setBottomNavActive("navHomeBtn");
+  }
+  syncAnnouncementVisibility();
+}
+
+openLeaderboardBtn.addEventListener("click", () => {
+  if (leaderboardCard.classList.contains("lb-fullscreen-active")) {
+    closeLeaderboardView();
+  } else {
+    openLeaderboardView();
+  }
+});
+
+closeLeaderboardBtn.addEventListener("click", () => {
+  playFeedback("tap");
+  closeLeaderboardView();
+});
+
+if (closeLeaderboardTopBtn) {
+  closeLeaderboardTopBtn.addEventListener("click", () => {
+    playFeedback("tap");
+    closeLeaderboardView();
+  });
+}
+
+refreshLeaderboardBtn.addEventListener("click", () => {
+  playFeedback("tap");
+  loadLeaderboardFromSheet(true);
+});
+
+lbSearchInput.addEventListener("input", () => {
+  renderLeaderboard(cachedLeaderboardItems);
+});
+
+function renderLeaderboard(items) {
+  const q = (lbSearchInput.value || "").trim().toLowerCase();
+  leaderboardList.innerHTML = "";
+
+  // Always build strictly 10 ranks (#1 to #10)
+  const top10Items = [];
+  for (let r = 1; r <= 10; r++) {
+    const found = (items || []).find(it => parseInt(String(it.rank).replace(/\D/g, ""), 10) === r) || (items || [])[r - 1];
+    if (found && found.name) {
+      top10Items.push({
+        rank: String(r),
+        name: found.name,
+        wins: found.wins !== "" ? found.wins : "0",
+        kills: found.kills !== "" ? found.kills : "0"
+      });
+    } else {
+      top10Items.push({
+        rank: String(r),
+        name: "—",
+        wins: "0",
+        kills: "0"
+      });
+    }
+  }
+
+  // Keep podium hidden for a cleaner, simpler full-screen table
+  if (lbPodium) lbPodium.style.display = "none";
+
+  const filtered = top10Items.filter(it => {
+    if (!q) return true;
+    return (
+      String(it.name || "").toLowerCase().includes(q) ||
+      String(it.rank || "").toLowerCase().includes(q)
+    );
+  });
+
+  if (filtered.length === 0) {
+    leaderboardList.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px; color:var(--text-sub);">No players found.</td></tr>`;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const rankNum = parseInt(String(item.rank).replace(/\D/g, ""), 10);
+    const isTop3 = !isNaN(rankNum) && rankNum >= 1 && rankNum <= 3;
+
+    const tr = document.createElement("tr");
+    if (isTop3) tr.className = "rank-gold";
+
+    let rankLabel = "#" + item.rank;
+    if (rankNum === 1) rankLabel = "🥇 1";
+    else if (rankNum === 2) rankLabel = "🥈 2";
+    else if (rankNum === 3) rankLabel = "🥉 3";
+
+    const tdRank = document.createElement("td");
+    const rankSpan = document.createElement("span");
+    rankSpan.className = "lb-rank-badge" + (isTop3 ? " gold" : "");
+    rankSpan.textContent = rankLabel;
+    tdRank.appendChild(rankSpan);
+
+    const tdName = document.createElement("td");
+    tdName.className = "lb-player-name";
+    tdName.textContent = item.name || "—";
+
+    const tdWins = document.createElement("td");
+    tdWins.className = "center";
+    const winsPill = document.createElement("span");
+    winsPill.className = "lb-stat-pill";
+    winsPill.textContent = item.wins !== "" ? item.wins : "0";
+    tdWins.appendChild(winsPill);
+
+    const tdKills = document.createElement("td");
+    tdKills.className = "right";
+    tdKills.textContent = item.kills !== "" ? item.kills : "0";
+
+    tr.append(tdRank, tdName, tdWins, tdKills);
+    leaderboardList.appendChild(tr);
+  });
+}
+
+async function loadLeaderboardFromSheet(manual = false) {
+  if (isFetchingLeaderboard) return;
+  isFetchingLeaderboard = true;
+
+  lbRefreshIcon.classList.add("spin-icon");
+  refreshLeaderboardBtn.disabled = true;
+  lbRefreshBtnText.textContent = "SYNCING...";
+  if (manual || cachedLeaderboardItems.length === 0) {
+    lbStatusMessage.textContent = "Syncing live rankings from Google Sheet...";
+  }
+
+  try {
+    const url = LEADERBOARD_SHEET_API_URL + "&_t=" + Date.now();
+    const csvText = await fetchWithRetry(url, 8000, 1);
+    const rows = parseCSVRows(csvText);
+
+    if (!rows || rows.length === 0) {
+      cachedLeaderboardItems = [];
+      renderLeaderboard([]);
+      lbStatusMessage.textContent = "Leaderboard sheet is currently empty.";
+      return;
+    }
+
+    const firstRowLower = rows[0].map(h => (h || "").trim().toLowerCase());
+    const hasHeader = firstRowLower.some(h =>
+      h.includes("rank") || h.includes("player") || h.includes("name") || h.includes("win") || h.includes("kill")
+    );
+    const startIdx = hasHeader ? 1 : 0;
+
+    let rankCol = 0;
+    let nameCol = 1;
+    let winsCol = 2;
+    let killsCol = 3;
+
+    if (hasHeader) {
+      const rIdx = firstRowLower.findIndex(h => h.includes("rank") || h === "#");
+      const nIdx = firstRowLower.findIndex(h => h.includes("player") || h.includes("name") || h.includes("team"));
+      const wIdx = firstRowLower.findIndex(h => h.includes("win"));
+      const kIdx = firstRowLower.findIndex(h => h.includes("kill") || h.includes("finish"));
+      if (rIdx !== -1) rankCol = rIdx;
+      if (nIdx !== -1) nameCol = nIdx;
+      if (wIdx !== -1) winsCol = wIdx;
+      if (kIdx !== -1) killsCol = kIdx;
+    }
+
+    const parsed = [];
+    for (let i = startIdx; i < rows.length; i++) {
+      const row = rows[i];
+      if (!row || row.length === 0) continue;
+      const nameVal = (row[nameCol] || "").trim();
+      if (!nameVal) continue;
+      const rankVal = (row[rankCol] || String(parsed.length + 1)).trim();
+      const winsVal = (row[winsCol] !== undefined ? String(row[winsCol]).trim() : "0");
+      const killsVal = (row[killsCol] !== undefined ? String(row[killsCol]).trim() : "0");
+
+      parsed.push({
+        rank: rankVal || String(parsed.length + 1),
+        name: nameVal,
+        wins: winsVal,
+        kills: killsVal
+      });
+    }
+
+    cachedLeaderboardItems = parsed;
+    renderLeaderboard(parsed);
+    const syncTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    lbStatusMessage.textContent = `● Live Synced (${parsed.length} Players) at ${syncTime}`;
+    if (manual) {
+      playFeedback("success");
+      showToast("Leaderboard updated!", "success", "🏆");
+    }
+  } catch (err) {
+    lbStatusMessage.textContent = "Leaderboard load nahi ho paaya. Internet check karein.";
+    if (manual) playFeedback("error");
+  } finally {
+    isFetchingLeaderboard = false;
+    lbRefreshIcon.classList.remove("spin-icon");
+    refreshLeaderboardBtn.disabled = false;
+    lbRefreshBtnText.textContent = "REFRESH LEADERBOARD";
+  }
+}
+
+// ==========================================
 // IDP (ROOM ID & PASSWORD) ACCESS CONTROLLER
 // ==========================================
 function openIdpView() {
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
   loginCard.style.display = "none";
@@ -3297,6 +3989,8 @@ function openIdpView() {
 }
 
 function closeIdpView() {
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -3357,7 +4051,6 @@ idpForm.addEventListener("submit", async function (e) {
       return;
     }
 
-    // Auto-detect column indices from header row if present
     const firstRowLower = rows[0].map(h => (h || "").trim().toLowerCase());
     const hasHeader = firstRowLower.some(h =>
       h.includes("code") || h.includes("room") || h.includes("id") || h.includes("pass")
@@ -3436,6 +4129,8 @@ copyRoomPassBtn.addEventListener("click", () => {
 // OPEN / CLOSE SETTINGS VIEW
 function openSettingsView() {
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "block";
   trackStatusCard.style.display = "none";
@@ -3449,6 +4144,8 @@ function openSettingsView() {
 }
 
 function closeSettingsView() {
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -3756,6 +4453,8 @@ tournamentTierSelect.addEventListener("change", () => {
 // TRACK APPLICATION / BOOKING STATUS
 function openTrackView() {
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "block";
@@ -3770,6 +4469,8 @@ function openTrackView() {
 }
 
 function closeTrackView() {
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   trackStatusCard.style.display = "none";
   settingsCard.style.display = "none";
@@ -3797,6 +4498,8 @@ openTrackBtn.addEventListener("click", () => {
 
 navHomeBtn.addEventListener("click", () => {
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -4094,6 +4797,8 @@ function setAlert(el, type, msg) {
 
 function showScreen(name) {
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -4189,6 +4894,8 @@ function unlockPortal(code) {
     localStorage.setItem("dj_saved_code_persist", code);
   }
 
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -4228,6 +4935,8 @@ function lockPortal() {
   }
 
   closeAllOverlays();
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -5009,6 +5718,9 @@ openSlotsBtn.addEventListener("click", () => {
   const wasSettingsOpen = settingsCard.style.display === "block";
   const wasTrackOpen = trackStatusCard.style.display === "block";
   const wasIdpOpen = idpCard.style.display === "block";
+  const wasLbOpen = leaderboardCard.classList.contains("lb-fullscreen-active");
+  leaderboardCard.classList.remove("lb-fullscreen-active");
+  leaderboardCard.style.display = "none";
   idpCard.style.display = "none";
   settingsCard.style.display = "none";
   trackStatusCard.style.display = "none";
@@ -5024,7 +5736,7 @@ openSlotsBtn.addEventListener("click", () => {
   }
   playFeedback("tap");
   const isCurrentlySlots = screens.slots.classList.contains("active");
-  if (isCurrentlySlots && !wasSettingsOpen && !wasTrackOpen && !wasIdpOpen) {
+  if (isCurrentlySlots && !wasSettingsOpen && !wasTrackOpen && !wasIdpOpen && !wasLbOpen) {
     showScreen(lastFormScreen || "details");
   } else {
     showScreen("slots");
