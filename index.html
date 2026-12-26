@@ -1329,27 +1329,42 @@ document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", (
 $("pickSlotRow").onclick = () => setTab("slots");
 
 // OVERLAYS
-$("openRankBtn").onclick = () => { $("rankOverlay").classList.add("active"); loadLb(); };
-$("closeRankBtn").onclick = () => $("rankOverlay").classList.remove("active");
-$("openIdpBtn").onclick = () => $("idpSheet").classList.add("active");
-$("closeIdpBtn").onclick = () => $("idpSheet").classList.remove("active");
-$("moreRulesRow").onclick = () => $("rulesSheet").classList.add("active");
-$("closeRulesBtn").onclick = () => $("rulesSheet").classList.remove("active");
-$("moreDevRow").onclick = () => $("devSheet").classList.add("active");
-$("closeDevBtn").onclick = () => $("devSheet").classList.remove("active");
-$("qrBox").onclick = () => { $("qrFullImg").src = $("qrImg").src; $("qrFullSheet").classList.add("active"); };
-$("closeQrFullBtn").onclick = () => $("qrFullSheet").classList.remove("active");
-$("tierPickerBtn").onclick = () => $("tierSheet").classList.add("active");
-$("closeTierBtn").onclick = () => $("tierSheet").classList.remove("active");
+function syncModalLock() {
+  const anyOpen = document.querySelector(".overlay.active, .full-overlay.active");
+  document.body.classList.toggle("modal-open", Boolean(anyOpen));
+}
+function openOverlay(el) {
+  el.classList.add("active");
+  syncModalLock();
+}
+function closeOverlay(el) {
+  el.classList.remove("active");
+  syncModalLock();
+}
+
+$("openRankBtn").onclick = () => { openOverlay($("rankOverlay")); loadLb(); };
+$("closeRankBtn").onclick = () => closeOverlay($("rankOverlay"));
+$("openIdpBtn").onclick = () => openOverlay($("idpSheet"));
+$("closeIdpBtn").onclick = () => closeOverlay($("idpSheet"));
+$("moreRulesRow").onclick = () => openOverlay($("rulesSheet"));
+$("closeRulesBtn").onclick = () => closeOverlay($("rulesSheet"));
+$("moreDevRow").onclick = () => openOverlay($("devSheet"));
+$("closeDevBtn").onclick = () => closeOverlay($("devSheet"));
+$("qrBox").onclick = () => { $("qrFullImg").src = $("qrImg").src; openOverlay($("qrFullSheet")); };
+$("closeQrFullBtn").onclick = () => closeOverlay($("qrFullSheet"));
+$("tierPickerBtn").onclick = () => openOverlay($("tierSheet"));
+$("closeTierBtn").onclick = () => closeOverlay($("tierSheet"));
 $("tierList").querySelectorAll(".list-row").forEach(row => {
   row.onclick = () => {
     $("tierSelect").value = row.dataset.val;
     $("tierPickerLbl").textContent = row.dataset.lbl;
     $("tierList").querySelectorAll(".list-row").forEach(r => r.classList.toggle("tier-selected", r === row));
-    $("tierSheet").classList.remove("active");
+    closeOverlay($("tierSheet"));
   };
 });
-document.querySelectorAll(".overlay").forEach(ov => ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("active"); }));
+document.querySelectorAll(".overlay").forEach(ov => ov.addEventListener("click", e => {
+  if (e.target === ov) closeOverlay(ov);
+}));
 
 // LOGIN / LOGOUT
 function unlock(code) {
@@ -1380,6 +1395,24 @@ function lock(reasonMsg) {
   localStorage.removeItem("dj_saved_code_persist");
   sessionStorage.removeItem("dj_verified_code");
   $("selSlotLbl").textContent = "Auto-Allot Slot";
+  // Reset form, payment, and track fields so the next user doesn't see stale data
+  $("regForm").reset();
+  $("utrInput").value = "";
+  $("payCheck").checked = false;
+  syncPayBtn();
+  setAlert($("formAlert"), "", "");
+  $("trackInput").value = "";
+  $("trackOut").innerHTML = "";
+  $("summaryList").innerHTML = "";
+  rosterMode = "Squad";
+  $("modeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === "Squad"));
+  $("rosterGrid").classList.remove("solo");
+  $("p2w").classList.remove("hide");
+  $("p3w").classList.remove("hide");
+  $("p4w").classList.remove("hide");
+  $("p5w").style.display = "block";
+  document.querySelectorAll(".overlay.active, .full-overlay.active").forEach(el => el.classList.remove("active"));
+  syncModalLock();
   $("appArea").style.display = "none";
   $("bottomNav").classList.remove("visible");
   $("loginCard").style.display = "block";
