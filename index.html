@@ -941,10 +941,10 @@ input::placeholder { color: var(--md-outline); }
           <h2 class="m3-title">Track Squad</h2>
           <span class="badge">Live</span>
         </div>
-        <div class="row-gap mb-12">
+        <form id="trackForm" class="row-gap mb-12" novalidate>
           <input id="trackInput" type="text" placeholder="Squad name or slot no.">
-          <button class="m3-btn" id="trackGoBtn" type="button" style="width:auto;padding:0 20px;">Check</button>
-        </div>
+          <button class="m3-btn" id="trackGoBtn" type="submit" style="width:auto;padding:0 20px;">Check</button>
+        </form>
         <div id="trackOut"></div>
       </section>
 
@@ -1034,10 +1034,10 @@ input::placeholder { color: var(--md-outline); }
     <div class="handle"></div>
     <h2 class="m3-title" style="margin-bottom:6px;">Room ID &amp; Password</h2>
     <p class="m3-subtitle">Enter your official IDP code from DJ ESPORTS.</p>
-    <div class="row-gap mb-12">
+    <form id="idpForm" class="row-gap mb-12" novalidate>
       <input id="idpInput" type="text" placeholder="Enter IDP Code">
-      <button class="m3-btn" id="getIdpBtn" type="button" style="width:auto;padding:0 20px;">Get</button>
-    </div>
+      <button class="m3-btn" id="getIdpBtn" type="submit" style="width:auto;padding:0 20px;">Get</button>
+    </form>
     <div class="alert" id="idpAlert"></div>
     <div class="list-group" id="idpOut" style="display:none;">
       <div class="list-row">
@@ -1157,6 +1157,27 @@ const appId = sessionStorage.getItem("dj_app_id") || ("DJE-" + new Date().getFul
 sessionStorage.setItem("dj_app_id", appId);
 $("appIdBadge").textContent = appId;
 
+// Safe HTML escaping to prevent UI breakage / XSS from sheet data
+function escHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Helper to fit text inside Canvas max width cleanly
+function fitCanvasText(ctx, text, maxWidth) {
+  const s = String(text ?? "");
+  if (ctx.measureText(s).width <= maxWidth) return s;
+  let out = s;
+  while (out.length > 0 && ctx.measureText(out + "...").width > maxWidth) {
+    out = out.slice(0, -1);
+  }
+  return out + "...";
+}
+
 function toast(msg) {
   const s = $("snackbar");
   s.textContent = msg;
@@ -1226,13 +1247,18 @@ async function verifyActiveSession() {
 }
 function startCodeWatch() {
   stopCodeWatch();
-  codeWatchTimer = setInterval(verifyActiveSession, 12000);
+  codeWatchTimer = setInterval(() => {
+    if (document.visibilityState === "visible") verifyActiveSession();
+  }, 12000);
 }
 function stopCodeWatch() {
   if (codeWatchTimer) { clearInterval(codeWatchTimer); codeWatchTimer = null; }
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && activeCode) verifyActiveSession();
+  if (document.visibilityState === "visible" && activeCode) {
+    verifyActiveSession();
+    if ($("optAutoSync").checked) loadSlots();
+  }
 });
 
 // SETTINGS (DARK, COMPACT, AUTO-SYNC)
@@ -1256,7 +1282,12 @@ $("optCompactMode").addEventListener("change", e => applyCompact(e.target.checke
 
 function manageAutoSync(on) {
   if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
-  if (on && activeCode) autoSyncTimer = setInterval(loadSlots, 30000);
+  if (on && activeCode) {
+    autoSyncTimer = setInterval(() => {
+      // Skip unnecessary API calls when tab is hidden in background
+      if (document.visibilityState === "visible") loadSlots();
+    }, 30000);
+  }
 }
 $("optAutoSync").checked = localStorage.getItem("dj_m3_autosync") === "1";
 $("optAutoSync").addEventListener("change", e => {
@@ -1483,7 +1514,7 @@ $("toReviewBtn").onclick = () => {
     ["App ID", d.appId], ["Booking Code", d.code], ["Tier", d.tier], ["Mode", d.mode],
     ["Slot", d.slot], ["Squad", d.team], ["WhatsApp", d.phone], ["P1 (IGL)", d.p1],
     ["P2", d.p2], ["P3", d.p3], ["P4", d.p4], ["UTR", d.utr]
-  ].map(r => `<div class="list-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join("");
+  ].map(r => `<div class="list-row"><span>${escHtml(r[0])}</span><strong>${escHtml(r[1])}</strong></div>`).join("");
   setStep(3);
 };
 
@@ -1510,7 +1541,7 @@ async function loadQr() {
 $("refreshQrBtn").onclick = loadQr;
 $("copyUpiBtn").onclick = () => copySafe(currentUpi);
 
-// DOWNLOAD E-RECEIPT PNG
+// DOWNLOAD E-RECEIPT PNG (with text fitting to prevent cut-off)
 $("dlReceiptBtn").onclick = () => {
   const d = getData();
   const c = document.createElement("canvas"); c.width = 760; c.height = 860;
@@ -1518,18 +1549,20 @@ $("dlReceiptBtn").onclick = () => {
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 760, 860);
   ctx.fillStyle = "#0b57d0"; ctx.fillRect(0, 0, 760, 120);
   ctx.fillStyle = "#fff"; ctx.font = "bold 30px sans-serif"; ctx.fillText("DJ ESPORTS • E-Receipt", 36, 62);
-  ctx.font = "16px sans-serif"; ctx.fillText(`${d.appId}  |  Code: ${d.code}`, 36, 94);
+  ctx.font = "16px sans-serif"; ctx.fillText(fitCanvasText(ctx, `${d.appId}  |  Code: ${d.code}`, 688), 36, 94);
   const rows = [["Tier", d.tier], ["Mode", d.mode], ["Slot", d.slot], ["Squad", d.team], ["WhatsApp", d.phone], ["P1", d.p1], ["P2", d.p2], ["P3", d.p3], ["P4", d.p4], ["UTR", d.utr]];
   let y = 160;
   rows.forEach((r, i) => {
     ctx.fillStyle = i % 2 === 0 ? "#f0f4f9" : "#ffffff";
     ctx.fillRect(36, y, 688, 56);
     ctx.fillStyle = "#444746"; ctx.font = "500 16px sans-serif"; ctx.fillText(r[0], 56, y + 34);
-    ctx.fillStyle = "#1f1f1f"; ctx.font = "bold 17px sans-serif"; ctx.fillText(String(r[1]), 260, y + 34);
+    ctx.fillStyle = "#1f1f1f"; ctx.font = "bold 17px sans-serif";
+    ctx.fillText(fitCanvasText(ctx, r[1], 440), 260, y + 34);
     y += 62;
   });
   const a = document.createElement("a");
-  a.download = `DJ_ESPORTS_Receipt_${d.team || "Squad"}.png`;
+  const safeName = (d.team || "Squad").replace(/[^a-zA-Z0-9_-]/g, "_");
+  a.download = `DJ_ESPORTS_Receipt_${safeName}.png`;
   a.href = c.toDataURL("image/png"); a.click();
   toast("E-Receipt saved!");
 };
@@ -1554,25 +1587,40 @@ async function loadSlots() {
     cachedSlots = [];
     const grid = $("liveSlotGrid"); grid.innerHTML = "";
     let occ = 0;
+    let selectedStillVacant = false;
+
     for (let n = 1; n <= 25; n++) {
       const info = map.get(n) || { team: "", status: "" };
       const pend = info.team && (info.status.includes("pending") || info.team.toLowerCase().includes("pending"));
       const booked = info.team && !pend;
       const vac = !booked && !pend;
       if (!vac) occ++;
+      if (selectedSlot === n && vac) selectedStillVacant = true;
       cachedSlots.push({ n, ...info, vac, pend, booked });
+    }
+
+    // Reset selectedSlot if someone else booked it in the meantime
+    if (selectedSlot !== null && !selectedStillVacant) {
+      const lostSlot = String(selectedSlot).padStart(2, "0");
+      selectedSlot = null;
+      $("selSlotLbl").textContent = "Auto-Allot Slot";
+      toast(`SLOT-${lostSlot} was just taken! Please pick another.`);
+    }
+
+    cachedSlots.forEach(s => {
       const cell = document.createElement("button");
       cell.type = "button";
-      cell.className = "slot-cell " + (selectedSlot === n ? "selected" : vac ? "vacant" : pend ? "pending" : "booked");
-      cell.innerHTML = `${String(n).padStart(2, "0")}<small>${vac ? "OPEN" : pend ? "WAIT" : "FULL"}</small>`;
-      if (vac) cell.onclick = () => {
-        selectedSlot = n;
-        $("selSlotLbl").textContent = "SLOT-" + String(n).padStart(2, "0") + " Selected";
-        toast("Locked SLOT-" + String(n).padStart(2, "0"));
+      cell.className = "slot-cell " + (selectedSlot === s.n ? "selected" : s.vac ? "vacant" : s.pend ? "pending" : "booked");
+      cell.innerHTML = `${String(s.n).padStart(2, "0")}<small>${s.vac ? "OPEN" : s.pend ? "WAIT" : "FULL"}</small>`;
+      if (s.vac) cell.onclick = () => {
+        selectedSlot = s.n;
+        $("selSlotLbl").textContent = "SLOT-" + String(s.n).padStart(2, "0") + " Selected";
+        toast("Locked SLOT-" + String(s.n).padStart(2, "0"));
         setTab("home"); setStep(1);
       };
       grid.appendChild(cell);
-    }
+    });
+
     const free = 25 - occ;
     $("capBadge").textContent = free + " Vacant";
     $("slotCountBadge").textContent = occ + "/25 Filled";
@@ -1582,24 +1630,27 @@ async function loadSlots() {
 }
 $("syncSlotsBtn").onclick = loadSlots;
 
-// TRACK
-$("trackGoBtn").onclick = async () => {
+// TRACK (supports Enter key via form submit)
+$("trackForm").onsubmit = async e => {
+  e.preventDefault();
   const q = $("trackInput").value.trim().toLowerCase();
   if (!q) return;
   if (!cachedSlots.length) await loadSlots();
   const qDigits = q.replace(/\D/g, "");
   const hit = cachedSlots.find(s => (qDigits && String(s.n) === qDigits) || (s.team && s.team.toLowerCase().includes(q)));
   $("trackOut").innerHTML = hit
-    ? `<div class="list-group"><div class="list-row"><div><strong>SLOT-${String(hit.n).padStart(2,"0")} — ${hit.team || "Vacant"}</strong><small>${hit.booked ? "Confirmed" : hit.pend ? "Pending Verification" : "Open for booking"}</small></div><span class="badge ${hit.booked ? "green" : hit.pend ? "amber" : ""}">${hit.booked ? "ALLOTTED" : hit.pend ? "PENDING" : "VACANT"}</span></div></div>`
+    ? `<div class="list-group"><div class="list-row"><div><strong>SLOT-${String(hit.n).padStart(2,"0")} — ${escHtml(hit.team || "Vacant")}</strong><small>${hit.booked ? "Confirmed" : hit.pend ? "Pending Verification" : "Open for booking"}</small></div><span class="badge ${hit.booked ? "green" : hit.pend ? "amber" : ""}">${hit.booked ? "ALLOTTED" : hit.pend ? "PENDING" : "VACANT"}</span></div></div>`
     : `<div class="alert error">No matching squad or slot found.</div>`;
 };
 
-// LEADERBOARD
+// LEADERBOARD (escaped HTML)
 function renderLb() {
   const q = $("lbSearch").value.trim().toLowerCase();
   const list = cachedLb.filter(x => !q || x.name.toLowerCase().includes(q));
   $("lbList").innerHTML = `<div class="lb-row head"><span>Rank</span><span>Player</span><span>Wins</span><span>Kills</span></div>` +
-    (list.length ? list.map(r => `<div class="lb-row ${Number(r.rank) <= 3 ? "top3" : ""}"><span>#${r.rank}</span><span>${r.name}</span><span>${r.wins}</span><span>${r.kills}</span></div>`).join("") : `<div class="list-row">No records found.</div>`);
+    (list.length
+      ? list.map(r => `<div class="lb-row ${Number(r.rank) <= 3 ? "top3" : ""}"><span>#${escHtml(r.rank)}</span><span>${escHtml(r.name)}</span><span>${escHtml(r.wins)}</span><span>${escHtml(r.kills)}</span></div>`).join("")
+      : `<div class="list-row">No records found.</div>`);
 }
 async function loadLb() {
   try {
@@ -1612,7 +1663,7 @@ async function loadLb() {
 $("syncLbBtn").onclick = loadLb;
 $("lbSearch").oninput = renderLb;
 
-// IDP
+// IDP (supports Enter key via form submit)
 $("copyRoomBtn").onclick = () => {
   const val = $("idpRoom").textContent.trim();
   if (val && val !== "—" && val !== "TBA") copySafe(val);
@@ -1621,7 +1672,8 @@ $("copyPassBtn").onclick = () => {
   const val = $("idpPass").textContent.trim();
   if (val && val !== "—" && val !== "TBA") copySafe(val);
 };
-$("getIdpBtn").onclick = async () => {
+$("idpForm").onsubmit = async e => {
+  e.preventDefault();
   const code = $("idpInput").value.trim().toLowerCase();
   if (!code) return;
   setAlert($("idpAlert"), "loading", "Checking IDP...");
